@@ -1,0 +1,451 @@
+/* Feuille de style commune aux deux CV PDF (format A4, une page) */
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
+:root {
+    --sapin: #0f1c16;
+    --sapin-clair: #1a2e24;
+    --sable: #b8975a;
+    --sable-clair: #dcc497;
+    --vert: #3f8a62;
+    --texte: #1a2620;
+    --gris: #5f6d66;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 210mm;
+    height: 297mm;
+}
+
+body {
+    font-family: "Inter", "DejaVu Sans", sans-serif;
+    font-size: 9pt;
+    line-height: 1.45;
+    color: var(--texte);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.icone {
+    display: inline-flex;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    flex-shrink: 0;
+}
+
+.icone svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+h2 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sapin);
+    margin-bottom: 2.5mm;
+    padding-bottom: 1.2mm;
+    border-bottom: 1.5px solid var(--sable);
+}
+
+.photo {
+    width: 36mm;
+    height: 36mm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.2mm solid var(--sable);
+}
+
+.site {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2mm;
+    font-size: 8.4pt;
+    color: var(--gris);
+}
+
+.site strong {
+    color: var(--vert);
+}
+
+/* =========================================================
+   CV complet : colonne latérale + colonne principale
+   ========================================================= */
+
+.cv {
+    display: grid;
+    grid-template-columns: 68mm 1fr;
+    width: 210mm;
+    height: 297mm;
+}
+
+.cote {
+    background: linear-gradient(170deg, var(--sapin-clair) 0%, var(--sapin) 100%);
+    color: #e9ece9;
+    padding: 11mm 7mm 8mm;
+    overflow: hidden;
+}
+
+.cote .zoom {
+    display: flex;
+    flex-direction: column;
+    gap: 5.5mm;
+}
+
+.cote .photo {
+    align-self: center;
+}
+
+.cote h2 {
+    color: var(--sable-clair);
+    border-bottom-color: rgba(220, 196, 151, 0.5);
+    font-size: 9pt;
+    margin-bottom: 2mm;
+}
+
+.cote ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3mm;
+}
+
+.cote li {
+    display: flex;
+    gap: 2mm;
+    align-items: flex-start;
+    font-size: 8pt;
+}
+
+.cote .icone {
+    color: var(--sable-clair);
+}
+
+.barre {
+    display: grid;
+    grid-template-columns: 1fr 14mm;
+    align-items: center;
+    gap: 2mm;
+    font-size: 7.6pt;
+    line-height: 1.25;
+    margin-bottom: 1.1mm;
+}
+
+.barre .rail {
+    display: block;
+    height: 1.6mm;
+    border-radius: 1mm;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.barre .niveau {
+    display: block;
+    height: 100%;
+    border-radius: 1mm;
+    background: var(--sable);
+}
+
+.barre .niveau.fort {
+    background: #6fb58c;
+}
+
+.etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2mm;
+}
+
+.etiquettes span {
+    font-size: 7.4pt;
+    padding: 0.4mm 2mm;
+    border-radius: 3mm;
+    border: 1px solid rgba(220, 196, 151, 0.45);
+    color: #e9ece9;
+}
+
+.principal {
+    padding: 12mm 10mm 7mm 9mm;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 297mm;
+}
+
+.principal .ajuste {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.principal .zoom {
+    display: flex;
+    flex-direction: column;
+    gap: 5.5mm;
+}
+
+.entete h1 {
+    font-size: 25pt;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sapin);
+    line-height: 1.05;
+}
+
+.entete .titre {
+    margin-top: 1.5mm;
+    font-size: 9.5pt;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--sable);
+}
+
+.entete p {
+    margin-top: 3mm;
+}
+
+.poste {
+    margin-bottom: 3.4mm;
+    padding-left: 3.5mm;
+    border-left: 2px solid rgba(15, 28, 22, 0.13);
+}
+
+.poste.actuel {
+    border-left-color: var(--vert);
+}
+
+.poste .ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 3mm;
+}
+
+.poste h3 {
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: var(--sapin);
+}
+
+.poste h3 span {
+    font-weight: 500;
+    color: var(--texte);
+}
+
+.poste .date {
+    font-size: 7.6pt;
+    font-weight: 600;
+    color: var(--gris);
+    white-space: nowrap;
+}
+
+.poste.actuel .date {
+    color: var(--vert);
+}
+
+.poste ul {
+    margin: 0.8mm 0 0 3.5mm;
+}
+
+.poste li {
+    margin-bottom: 0.3mm;
+}
+
+.liste-simple {
+    list-style: none;
+}
+
+.liste-simple li {
+    display: flex;
+    justify-content: space-between;
+    gap: 3mm;
+    margin-bottom: 1mm;
+}
+
+.liste-simple .date {
+    font-size: 7.6pt;
+    font-weight: 600;
+    color: var(--gris);
+    white-space: nowrap;
+}
+
+.cv .site {
+    margin-top: 3mm;
+    padding-top: 3mm;
+    border-top: 1px solid rgba(15, 28, 22, 0.12);
+}
+
+/* =========================================================
+   CV profil : bandeau + sections
+   ========================================================= */
+
+.profil {
+    width: 210mm;
+    height: 297mm;
+    display: flex;
+    flex-direction: column;
+}
+
+.bandeau {
+    display: flex;
+    align-items: center;
+    gap: 9mm;
+    padding: 13mm 14mm;
+    color: #fff;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(63, 138, 98, 0.30), transparent 55%),
+        linear-gradient(135deg, var(--sapin) 0%, var(--sapin-clair) 100%);
+}
+
+.bandeau .photo {
+    width: 40mm;
+    height: 40mm;
+}
+
+.bandeau h1 {
+    font-size: 27pt;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.05;
+}
+
+.bandeau .titre {
+    margin: 2mm 0 4.5mm;
+    font-size: 10pt;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sable-clair);
+}
+
+.contacts {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 1.6mm 8mm;
+    font-size: 8.4pt;
+}
+
+.contacts span,
+.contacts a {
+    display: flex;
+    gap: 2mm;
+    align-items: center;
+}
+
+.contacts .icone {
+    color: var(--sable-clair);
+}
+
+.profil .corps {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 10mm 14mm 4mm;
+    font-size: 10pt;
+}
+
+.profil .corps .zoom {
+    display: flex;
+    flex-direction: column;
+    gap: 7mm;
+}
+
+.profil .pied {
+    padding: 0 14mm 9mm;
+}
+
+.espace {
+    margin-top: 6mm;
+}
+
+.puce {
+    width: 1.6mm;
+    height: 1.6mm;
+    border-radius: 50%;
+    background: var(--sable);
+    margin: 1.5mm 0.6mm 0;
+    flex-shrink: 0;
+}
+
+.cote .puce {
+    background: var(--sable-clair);
+}
+
+.profil .corps p + p {
+    margin-top: 2mm;
+}
+
+.domaines {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3mm;
+}
+
+.domaine {
+    padding: 4mm 4mm;
+    border: 1px solid rgba(15, 28, 22, 0.12);
+    border-radius: 2.5mm;
+    font-size: 8.8pt;
+}
+
+.domaine strong {
+    display: flex;
+    gap: 1.8mm;
+    align-items: center;
+    font-size: 9pt;
+    color: var(--sapin);
+    margin-bottom: 1.2mm;
+}
+
+.domaine .icone {
+    color: var(--sable);
+}
+
+.deux-colonnes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9mm;
+}
+
+.puces {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4mm;
+}
+
+.puces li {
+    display: flex;
+    gap: 2mm;
+    align-items: flex-start;
+}
+
+.puces .icone {
+    color: var(--vert);
+}
+
+.profil .site {
+    padding: 4mm;
+    border-radius: 2.5mm;
+    background: rgba(63, 138, 98, 0.08);
+    border: 1px solid rgba(63, 138, 98, 0.25);
+}
