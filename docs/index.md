@@ -13,7 +13,7 @@ hide:
 </figure>
 <div markdown>
 
-**Ingénieur réseau & infrastructure**, j'ai découvert l'informatique en **alternance** à la suite d'une
+**Ingénieur système & réseau**, j'ai découvert l'informatique en **alternance** à la suite d'une
 reconversion professionnelle. Après six ans d'expérience à Paris en administration **système**, **réseau** et
 **sécurité**, j'ai choisi de développer mes compétences en dehors de la capitale, à Chambéry.
 
@@ -85,17 +85,30 @@ aussi formaliser des processus et transmettre ce que je sais à mon équipe.
 
 ## Expérience professionnelle
 
+### Wiismile – Ingénieur système & réseau
+
 [//]: # (@formatter:off)
-/// admonition | Mi-2025 à aujourd'hui : à compléter
-    type: warning
-Cette période doit encore être ajoutée.
+/// admonition | De mai 2026 à janvier 2027
+    type: tip
 ///
 [//]: # (@formatter:on)
+
+<!-- À compléter : missions et outils chez Wiismile -->
+
+### Neoteem – Ingénieur réseau
+
+[//]: # (@formatter:off)
+/// admonition | De septembre 2025 à février 2026
+    type: note
+///
+[//]: # (@formatter:on)
+
+<!-- À compléter : missions et outils chez Neoteem -->
 
 ### Capgemini – Ingénieur réseau infrastructure
 
 [//]: # (@formatter:off)
-/// admonition | De 2023 à 2025
+/// admonition | De mars 2023 à juin 2025
     type: note
 ///
 [//]: # (@formatter:on)
