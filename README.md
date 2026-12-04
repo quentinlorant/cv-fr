@@ -63,7 +63,8 @@ cv-fr/
 │   │   ├── extra.css           # Thème : couleurs, en-tête, frise, cartes, badges…
 │   │   └── progress-bar.css    # Style de base des barres de compétences
 │   └── _javascripts/
-│       └── sans-infobulles.js  # Retire les infobulles au survol des icônes
+│       ├── sans-infobulles.js  # Retire les infobulles au survol des icônes
+│       └── swarm-rebuild.js    # Petite surprise… (indice : ↑ ↑ ↓ ↓)
 ├── pdf/                        # Génération des CV PDF
 │   ├── generer.py              # Lit le site construit et produit les PDF
 │   ├── cv-complet.html         # Modèle du CV complet (deux colonnes)
