@@ -29,11 +29,22 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 [=90% "vCenter"]
 [=85% "Veeam Backup"]
 [=75% "Datacenter"]
+[=65% "Nutanix"]
+[=65% "Proxmox"]
+[=50% "Hyper-V"]
+
+## Postes de travail virtuels (VDI)
+
+[=75% "Omnissa Horizon"]
+[=75% "Citrix Virtual Apps and Desktops"]
+[=75% "Kasm Workspaces"]
 
 ## Cloud
 
 [=75% "Cloud privé"]
 [=70% "AWS"]
+[=75% "Microsoft Azure"]
+[=50% "Google Cloud"]
 
 ## Collaboration & téléphonie
 
