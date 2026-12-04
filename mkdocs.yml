@@ -75,7 +75,6 @@ markdown_extensions:
   - pymdownx.smartsymbols
   - toc:
       title: Sur cette page
-      permalink: true
   - pymdownx.snippets:
       auto_append:
         - includes/abreviations.md
