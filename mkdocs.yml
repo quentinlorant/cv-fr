@@ -1,9 +1,16 @@
+# =============================================================================
+# Configuration du site – CV en ligne de Quentin Lorant
+# Documentation du thème : https://squidfunk.github.io/mkdocs-material/
+# =============================================================================
+
+# --- Informations générales --------------------------------------------------
 site_name: Quentin Lorant
 site_url: https://quentinlorant.github.io/cv-fr/
 site_description: CV en ligne de Quentin Lorant – Ingénieur système & réseau
 
 copyright: Copyright &copy; 2026 Quentin Lorant
 
+# --- Thème --------------------------------------------------------------------
 theme:
   name: material
   language: fr
@@ -14,6 +21,7 @@ theme:
     text: Inter
     code: JetBrains Mono
 
+  # Modes clair et sombre (couleurs définies dans docs/_stylesheets/extra.css)
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -30,6 +38,7 @@ theme:
         icon: material/brightness-4
         name: Passer en mode clair
 
+  # Fonctions de navigation activées
   features:
     - navigation.instant
     - navigation.instant.progress
@@ -41,6 +50,7 @@ theme:
     - navigation.top
     - toc.follow
 
+# --- Styles et scripts personnalisés -------------------------------------------
 extra_css:
   - _stylesheets/progress-bar.css
   - _stylesheets/extra.css
@@ -48,8 +58,10 @@ extra_css:
 extra_javascript:
   - _javascripts/sans-infobulles.js
 
+# --- Pied de page ---------------------------------------------------------------
 extra:
   generator: false
+  # Icônes affichées en bas de page
   social:
     - icon: fontawesome/brands/linkedin
       link: https://www.linkedin.com/in/quentin-lorant-b33975117/
@@ -58,32 +70,33 @@ extra:
     - icon: fontawesome/solid/envelope
       link: mailto:quentin.lorant.018@gmail.com
 
+# --- Extensions -----------------------------------------------------------------
 plugins:
   - search:
       lang: fr
 
 markdown_extensions:
   - attr_list
-  - md_in_html
+  - md_in_html                    # Markdown à l'intérieur des blocs HTML
   - footnotes
   - def_list
   - pymdownx.blocks.admonition
   - pymdownx.blocks.details
   - pymdownx.betterem
   - pymdownx.magiclink
-  - pymdownx.progressbar
+  - pymdownx.progressbar          # Barres de compétences : [=80% "Nom"]
   - pymdownx.smartsymbols
   - toc:
       title: Sur cette page
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
-      title: none
+      title: none                 # Pas d'infobulle sur les icônes
   - pymdownx.superfences
   - pymdownx.blocks.tab:
       alternate_style: true
 
-
+# --- Menu -----------------------------------------------------------------------
 nav:
   - Parcours: index.md
   - Compétences: competences.md

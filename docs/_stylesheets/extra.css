@@ -1,5 +1,20 @@
 /* =========================================================
    Identité : vert sapin, sable doré, touches de vert
+   =========================================================
+
+   Sommaire
+   1. Variables de couleur (modes clair et sombre) et fonds
+   2. Barre du haut, onglets, pied de page
+   3. Titres
+   4. En-tête du CV (photo, nom, coordonnées, boutons)
+   5. Cartes (langues, domaines, formation)
+   6. Frise des expériences
+   7. Barres de compétences
+   8. Boutons
+   9. Badges de certification
+   10. Version imprimée
+   11. Ajustements spécifiques au mode sombre
+   12. Ajustements spécifiques au mode clair
    ========================================================= */
 
 :root {
