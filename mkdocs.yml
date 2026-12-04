@@ -1,31 +1,93 @@
 site_name: Quentin Lorant
 site_url: https://quentinlorant.github.io/cv-fr/
+site_description: CV en ligne de Quentin Lorant – Ingénieur système & réseau
 
-nav:
-  - Accueil: index.md
-  - Parcours: parcours.md
-  - Compétences: competences.md
-  - Projets: projets.md
+copyright: Copyright &copy; 2026 Quentin Lorant
 
 theme:
   name: material
   language: fr
+  icon:
+    logo: material/server-network
+  favicon: _assets/images/profil.jpg
+  font:
+    text: Inter
+    code: JetBrains Mono
+
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Passer en mode sombre
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Passer en mode clair
+
   features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
     - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - toc.follow
+    - content.footnote.tooltips
+    - content.tooltips
+
+extra_css:
+  - _stylesheets/progress-bar.css
+  - _stylesheets/extra.css
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/quentinlorant
+    - icon: fontawesome/solid/envelope
+      link: mailto:quentin.lorant.018@gmail.com
+
+plugins:
+  - search:
+      lang: fr
 
 markdown_extensions:
+  - abbr
   - attr_list
   - md_in_html
+  - footnotes
+  - def_list
+  - pymdownx.blocks.admonition
+  - pymdownx.blocks.details
+  - pymdownx.betterem
+  - pymdownx.magiclink
+  - pymdownx.progressbar
+  - pymdownx.smartsymbols
   - toc:
+      title: Sur cette page
       permalink: true
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abreviations.md
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences
+  - pymdownx.blocks.tab:
+      alternate_style: true
+
+watch:
+  - includes
+
+nav:
+  - CV: index.md
+  - Compétences: competences.md
+  - Projets: projets.md
