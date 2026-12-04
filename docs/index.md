@@ -60,23 +60,26 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
     ---
 
-    Conception et évolution de réseaux d'entreprise : déploiements Wi-Fi, équipements Cisco, Fortinet et Ubiquiti,
-    supervision. Refonte complète d'un réseau menée de bout en bout, de l'analyse de l'existant à la mise en production.
+    Des réseaux d'entreprise stables, sécurisés et pensés pour durer : déploiements Wi-Fi, équipements Cisco, Fortinet
+    et Ubiquiti, supervision. Refonte complète d'un réseau menée de bout en bout, de l'analyse de l'existant à la mise
+    en production.
 
 - :material-shield-lock:{ .lg .middle } __Sécurité__
 
     ---
 
     Une priorité dans chaque intervention : audits de sécurité, remontée des points critiques et axes d'amélioration,
-    avec Microsoft 365, Intune, Global Secure Access, FortiGuard et une veille CERT-FR automatisée.
+    avec Microsoft 365, Intune, Global Secure Access, FortiGuard et une veille CERT-FR automatisée. Objectif : réduire
+    les risques sans freiner le travail des équipes.
 
 - :material-server:{ .lg .middle } __Systèmes & virtualisation__
 
     ---
 
-    Administration et évolution des serveurs et des plateformes de virtualisation : Windows Server, VMware, Nutanix,
-    Proxmox, HPE SimpliVity. Continuité assurée par des sauvegardes fiables (Veeam, HPE StoreOnce, Synology) et
-    déploiement de postes de travail virtuels (Omnissa Horizon, Citrix, Kasm).
+    Des fondations solides pour l'activité : administration et évolution des serveurs et des plateformes de
+    virtualisation (Windows Server, VMware, Nutanix, Proxmox, HPE SimpliVity). Continuité assurée par des sauvegardes
+    fiables (Veeam, HPE StoreOnce, Synology) et postes de travail virtuels accessibles partout (Omnissa Horizon, Citrix,
+    Kasm).
 
 - :material-cloud:{ .lg .middle } __Cloud__
 
@@ -96,8 +99,9 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
     ---
 
-    Automatiser ce qui peut l'être pour fiabiliser le travail et faire gagner du temps aux équipes : veille de sécurité
-    avec n8n et l'IA, génération automatique de documentation, base de connaissances Obsidian sur Linux et Docker.
+    Moins de tâches répétitives, plus de temps pour l'essentiel : veille de sécurité avec n8n et l'IA, génération
+    automatique de documentation, base de connaissances Obsidian sur Linux et Docker. Des outils qui fiabilisent le
+    travail au quotidien.
 
 </div>
 [//]: # (@formatter:on)
