@@ -60,7 +60,7 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
     ---
 
-    Cisco, Fortinet, supervision, déploiements Wi-Fi et équipements réseau.
+    Cisco, Fortinet, Ubiquiti, supervision, déploiements Wi-Fi et équipements réseau.
 
 - :material-shield-lock:{ .lg .middle } __Sécurité__
 
@@ -72,8 +72,8 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
     ---
 
-    Windows Server, VMware, vCenter, Nutanix, Proxmox, Hyper-V, Veeam, datacenters et postes de travail virtuels
-    (Omnissa Horizon, Citrix, Kasm).
+    Windows Server, VMware, vCenter, Nutanix, Proxmox, Hyper-V, HPE SimpliVity, datacenters, sauvegarde et stockage
+    (Veeam, HPE StoreOnce, Synology), postes de travail virtuels (Omnissa Horizon, Citrix, Kasm).
 
 - :material-cloud:{ .lg .middle } __Cloud__
 
