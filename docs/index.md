@@ -72,19 +72,20 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
     ---
 
-    Windows Server, VMware, vCenter, Veeam, datacenters.
+    Windows Server, VMware, vCenter, Nutanix, Proxmox, Hyper-V, Veeam, datacenters et postes de travail virtuels
+    (Omnissa Horizon, Citrix, Kasm).
 
 - :material-cloud:{ .lg .middle } __Cloud__
 
     ---
 
-    Infrastructures cloud et hybrides : AWS et cloud privé.
+    Infrastructures cloud et hybrides : AWS, Microsoft Azure, Google Cloud et cloud privé.
 
 - :material-phone-voip:{ .lg .middle } __Collaboration & téléphonie__
 
     ---
 
-    Office 365, téléphonie 3CX et déploiements VoIP.
+    Office 365, téléphonie 3CX et Ringover, déploiements VoIP.
 
 - :material-robot:{ .lg .middle } __Automatisation & IA__
 

@@ -9,44 +9,56 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 
 ## Réseau
 
-[=70% "Cisco"]
+[=75% "Cisco"]
 [=80% "Fortinet"]
-[=80% "Supervision système"]
+[=85% "Supervision système"]
 
 ## Sécurité
 
-- Audits de sécurité et plans de remédiation
-- Sécurité Microsoft 365
-- Microsoft Intune
-- Global Secure Access (GSA)
-- :simple-fortinet: FortiGuard
-- Veille de sécurité (CERT-FR)
+[=70% "Audits de sécurité et plans de remédiation"]
+[=70% "Sécurité Microsoft 365"]
+[=60% "Microsoft Intune"]
+[=75% "Global Secure Access (GSA)"]
+[=90% "FortiGuard"]
+[=75% "Veille de sécurité (CERT-FR)"]
 
 ## Systèmes & virtualisation
 
-[=80% "Windows Server"]
-[=75% "VMware"]
-[=75% "vCenter"]
-[=70% "Veeam Backup"]
-[=70% "Datacenter"]
+[=95% "Windows Server"]
+[=90% "VMware"]
+[=90% "vCenter"]
+[=85% "Veeam Backup"]
+[=75% "Datacenter"]
+[=65% "Nutanix"]
+[=65% "Proxmox"]
+[=50% "Hyper-V"]
+
+## Postes de travail virtuels (VDI)
+
+[=75% "Omnissa Horizon"]
+[=75% "Citrix Virtual Apps and Desktops"]
+[=75% "Kasm Workspaces"]
 
 ## Cloud
 
-[=80% "Cloud privé"]
-[=50% "AWS"]
+[=75% "Cloud privé"]
+[=70% "AWS"]
+[=75% "Microsoft Azure"]
+[=50% "Google Cloud"]
 
 ## Collaboration & téléphonie
 
-[=85% "Office 365"]
-[=80% "Téléphonie 3CX"]
+[=80% "Office 365"]
+[=75% "Téléphonie 3CX"]
+[=75% "Téléphonie Ringover"]
 
 ## Automatisation & IA
 
-- :simple-n8n: n8n : workflows d'automatisation
-- Analyse de données par IA
-- :simple-obsidian: Obsidian : base de connaissances locale
-- :simple-linux: Linux et :simple-docker: Docker : serveur auto-hébergé
-- Génération automatique de documentation
+[=75% "n8n"]
+[=90% "Analyse de données par IA"]
+[=85% "Obsidian"]
+[=75% "Linux et Docker"]
+[=90% "Génération automatique de documentation"]
 
 [Voir les projets](projets.md){ .md-button }
 
