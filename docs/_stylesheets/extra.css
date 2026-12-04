@@ -16,17 +16,15 @@
     --md-primary-fg-color--dark: #0a1a2b;
     --md-accent-fg-color: var(--cv-gold);
     --md-typeset-a-color: #1d5b94;
-    --md-default-bg-color: #f8f2e6;
+    --md-default-bg-color: #ffffff;
     --md-default-fg-color: rgba(16, 38, 61, 0.92);
     --md-default-fg-color--light: rgba(16, 38, 61, 0.6);
-    --cv-card-bg: #fffbf3;
+    --cv-card-bg: #ffffff;
 }
 
 /* Fond crème en dégradé (mode clair) */
-[data-md-color-scheme="default"] body {
-    background:
-        radial-gradient(circle at 15% 0%, rgba(212, 167, 44, 0.10), transparent 40%),
-        linear-gradient(180deg, #fbf7ef 0%, #f3eadb 100%);
+body[data-md-color-scheme="default"] {
+    background: linear-gradient(115deg, #f3e8d2 0%, #f9f4ea 25%, #ffffff 55%);
     background-attachment: fixed;
 }
 
@@ -344,7 +342,7 @@
 
 /* Mode clair : tons doux sur fond crème */
 [data-md-color-scheme="default"] .md-typeset .progress {
-    background-color: #ece3d0;
+    background-color: #eeeae1;
     box-shadow: inset 0 1px 2px rgba(16, 38, 61, 0.08);
 }
 
