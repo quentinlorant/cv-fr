@@ -5,6 +5,8 @@ hide:
 
 # CV
 
+<button class="md-button md-button--primary no-print" onclick="window.print()">:material-file-pdf-box: Télécharger en PDF</button>
+
 ## Profil
 
 <div class="grid" markdown>
@@ -13,12 +15,15 @@ hide:
 </figure>
 <div markdown>
 
-**Ingénieur système & réseau**, j'ai découvert l'informatique en **alternance** à la suite d'une
-reconversion professionnelle. Après six ans d'expérience à Paris en administration **système**, **réseau** et
-**sécurité**, j'ai choisi de développer mes compétences en dehors de la capitale, à Chambéry.
+**Ingénieur système & réseau**, je conçois, sécurise et fais évoluer les infrastructures informatiques des
+entreprises : **audits de sécurité**, **refontes complètes** de réseaux et de systèmes d'information, **mises en
+production**.
 
-J'ai l'habitude de travailler au contact direct des clients : avant-vente, déploiements, gestion de crise. J'aime
-aussi formaliser des processus et transmettre ce que je sais à mon équipe.
+Formé en alternance à la suite d'une reconversion, j'ai **dix ans d'expérience**, de l'administration système et
+réseau aux infrastructures **cloud et hybrides**. Aujourd'hui basé à Chambéry, j'**automatise** aussi tout ce qui
+peut l'être, de la veille de sécurité à la documentation, avec **n8n** et l'**IA**.
+
+Au contact direct des clients, j'aime formaliser des processus et transmettre ce que je sais à mon équipe.
 
 </div>
 </div>
@@ -110,6 +115,8 @@ aussi formaliser des processus et transmettre ce que je sais à mon équipe.
 
 ### Wiismile – Ingénieur système & réseau
 
+_Comité d'entreprise externalisé pour les TPE et PME, basé à Montmélian (Savoie)._
+
 [//]: # (@formatter:off)
 /// admonition | De mai 2026 à janvier 2027
     type: tip
@@ -132,6 +139,8 @@ Au quotidien :
 
 ### Neoteem – Ingénieur réseau
 
+_Éditeur de logiciels pour les professionnels de l'immobilier, basé à Meylan (Isère)._
+
 [//]: # (@formatter:off)
 /// admonition | De septembre 2025 à février 2026
     type: note
@@ -143,8 +152,11 @@ Recruté pour **refondre le réseau informatique** de l'entreprise, j'ai mené l
 * Analyse du réseau existant et de la solution interne en place
 * Conception et déploiement d'une **nouvelle solution**
 * **Mise en production** réalisée avant la fin de ma mission
+* Rédaction de la **documentation technique** et des **comptes rendus**
 
 ### Capgemini – Ingénieur réseau infrastructure
+
+_Groupe international de conseil et de services numériques._
 
 [//]: # (@formatter:off)
 /// admonition | De mars 2023 à juin 2025
@@ -163,7 +175,7 @@ assurant le maintien du réseau et sa **sécurité**.
 ### Mon-Infra – Administrateur sécurité et réseau
 
 [//]: # (@formatter:off)
-/// admonition | De 2020 à 2022
+/// admonition | De 2020 à 2022 (alternance la première année)
     type: note
 ///
 [//]: # (@formatter:on)
@@ -181,6 +193,8 @@ Missions réalisées :
 * Déploiement VoIP et d'équipements réseau
 
 ### Kalhyge – Administrateur système & réseau
+
+_Groupe de location et d'entretien de textiles et d'équipements d'hygiène pour les professionnels._
 
 [//]: # (@formatter:off)
 /// admonition | De 2016 à 2020 (alternance)

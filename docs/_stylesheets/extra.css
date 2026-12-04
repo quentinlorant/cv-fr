@@ -19,3 +19,42 @@
 [data-md-color-scheme="slate"] .progress {
     background-color: #2e303e;
 }
+
+/* Bouton PDF */
+button.md-button {
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+/* Version imprimée / PDF */
+@media print {
+    .md-header, .md-tabs, .md-sidebar, .md-footer, .md-top,
+    .md-button, .no-print, .headerlink {
+        display: none !important;
+    }
+    .md-grid, .md-main__inner, .md-content__inner {
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+    .md-typeset h1 {
+        display: none;
+    }
+    .photo-profil {
+        width: 150px;
+        height: 150px;
+    }
+    .md-typeset .grid.cards > ul > li,
+    .md-typeset .admonition,
+    .md-typeset h3 {
+        break-inside: avoid;
+    }
+    .md-typeset h2, .md-typeset h3 {
+        break-after: avoid;
+    }
+    .md-typeset .grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .md-typeset .grid.cards > ul {
+        display: contents;
+    }
+}
