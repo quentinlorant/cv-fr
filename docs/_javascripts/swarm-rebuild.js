@@ -44,6 +44,20 @@
   const hasard = (min, max) => min + Math.random() * (max - min);
   const doux = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
+  function defiler(cible, duree) {
+    const depart = window.scrollY;
+    const distance = cible - depart;
+    if (Math.abs(distance) < 2) return Promise.resolve();
+    const debut = performance.now();
+    return new Promise(function (fin) {
+      (function image(t) {
+        const k = Math.min(1, (t - debut) / duree);
+        window.scrollTo(0, depart + distance * doux(k));
+        if (k < 1) requestAnimationFrame(image); else fin();
+      })(debut);
+    });
+  }
+
   function couleurs() {
     const s = getComputedStyle(document.body);
     return {
@@ -96,7 +110,7 @@
 
   function injecterStyles(c) {
     return creer("style", {}, document.head).appendChild(document.createTextNode(`
-      html.swarm-actif, html.swarm-actif body { overflow: hidden !important; }
+      html.swarm-actif { overflow: hidden !important; }
       html.swarm-actif .cv-timeline { border-left-color: transparent !important; }
       html.swarm-actif .cv-timeline h3::before { opacity: 0; }
       .swarm-cache { opacity: 0 !important; }
@@ -228,7 +242,7 @@
     }
 
     // 1. Le curseur se place au coin haut-gauche, puis tire le cadre jusqu'au coin opposé
-    await deplacer(curseur, r.left, r.top, hasard(380, 620));
+    await deplacer(curseur, r.left, r.top, hasard(300, 480));
     await clic(curseur, c, couche);
 
     const guideH = creer("div", { position: "fixed", left: 0, right: 0, top: r.top + "px", height: "1px",
@@ -242,7 +256,7 @@
       color: "#0d1411", background: c.accent, borderRadius: "3px", zIndex: 1002, pointerEvents: "none" }, couche);
     cote.className = "swarm-mono";
 
-    const duree = Math.min(700, 250 + (r.width + r.height) / 4);
+    const duree = Math.min(520, 200 + (r.width + r.height) / 5);
     const tirage = deplacer(curseur, r.right, r.bottom, duree);
     const debut = performance.now();
     await new Promise(function (fin) {
@@ -265,19 +279,19 @@
         zIndex: 1004, pointerEvents: "none" }, couche);
       cmd.className = "swarm-mono";
       cmd.textContent = "⌘ insert <img src=\"" + nomImage(el) + "\">";
-      await attendre(380);
+      await attendre(280);
       await clic(curseur, c, couche);
       el.classList.remove("swarm-cache");
       el.animate([{ transform: "scale(.6)", opacity: 0, filter: "blur(6px)" }, { transform: "none", opacity: 1, filter: "blur(0)" }],
         { duration: 520, easing: "cubic-bezier(.2,1.4,.4,1)" });
       cmd.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 300, fill: "forwards" }).finished.then(() => cmd.remove());
-      await attendre(520);
+      await attendre(420);
     } else if (type === "texte") {
       const caret = creer("div", { position: "fixed", left: r.left + "px", top: r.top + 2 + "px", width: "2px",
         height: Math.min(r.height - 4, 26) + "px", background: c.accent, zIndex: 1002, pointerEvents: "none",
         animation: "swarm-curseur .5s steps(1) infinite" }, couche);
       el.classList.remove("swarm-cache");
-      const duree = Math.min(900, 250 + r.width / 2.5);
+      const duree = Math.min(650, 200 + r.width / 3);
       el.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: duree, easing: "linear" });
       caret.animate([{ left: r.left + "px" }, { left: r.right + "px" }], { duration: duree, easing: "linear", fill: "forwards" });
       await attendre(duree);
@@ -286,8 +300,8 @@
       el.classList.remove("swarm-cache");
       const barre = el.querySelector(".progress-bar");
       if (barre) barre.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
-        { duration: 600, easing: "cubic-bezier(.2,.8,.2,1)" });
-      await attendre(600);
+        { duration: 450, easing: "cubic-bezier(.2,.8,.2,1)" });
+      await attendre(450);
     } else {
       el.classList.remove("swarm-cache");
       await el.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 400 }).finished;
@@ -354,39 +368,72 @@
 
       if (reduit) { s.terminer(); return; }
 
-      // 3. La nuée de curseurs reconstruit la page
+      // 3. La nuée de curseurs reconstruit toute la page, en descendant au fur et à mesure
+      await defiler(0, 500);
       const log = journal(c, couche);
       const t0 = performance.now();
-      log.ecrire("$ docker swarm rebuild --cv", c.accentClair);
-      log.ecrire("→ déploiement de " + Math.min(14, visibles.length) + " réplicas…");
+      const fixes = (el) => !!el.closest(".md-header, .md-tabs, .md-sidebar");
+      const blocs = tous
+        .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { el: el, haut: r.top + window.scrollY, bas: r.bottom + window.scrollY, gauche: r.left, fixe: fixes(el) };
+        });
+      const enAttente = blocs.filter((b) => !b.fixe).sort((a, b) => a.haut - b.haut || a.gauche - b.gauche);
+      const premierLot = blocs.filter((b) => b.fixe).sort((a, b) =>
+        (a.el.matches(".md-header, .md-tabs") ? -1 : 0) - (b.el.matches(".md-header, .md-tabs") ? -1 : 0) || a.haut - b.haut);
 
-      const ordre = visibles.slice().sort((a, b) => {
-        const pa = a.matches(".md-header, .md-tabs") ? -1 : 0, pb = b.matches(".md-header, .md-tabs") ? -1 : 0;
-        return pa - pb || rects.get(a).top - rects.get(b).top || rects.get(a).left - rects.get(b).left;
-      });
-      const nbCurseurs = Math.min(14, Math.max(4, Math.ceil(ordre.length / 3)));
+      const nbCurseurs = 14;
+      log.ecrire("$ docker swarm rebuild --cv", c.accentClair);
+      log.ecrire("→ déploiement de " + nbCurseurs + " réplicas, " + blocs.length + " blocs à construire");
       const curseurs = Array.from({ length: nbCurseurs }, () => nouveauCurseur(couche));
+      const enTete = (document.querySelector(".md-header") || { offsetHeight: 0 }).offsetHeight +
+                     (document.querySelector(".md-tabs") || { offsetHeight: 0 }).offsetHeight;
+      const maxDefilement = document.documentElement.scrollHeight - innerHeight;
       let faits = 0;
 
-      await Promise.all(curseurs.map(async function (curseur, k) {
-        await attendre(k * 90);
-        for (let i = k; i < ordre.length && !fini; i += nbCurseurs) {
-          const el = ordre[i];
-          await construire(el, rects.get(el), curseur, c, couche);
-          faits++;
-          log.avancer(faits / ordre.length);
-          log.ecrire("[" + String(Math.round((faits / ordre.length) * 100)).padStart(3) + "%] build " + etiquette(el) + " … ok");
+      async function construireLot(lot) {
+        const file = lot.slice();
+        await Promise.all(curseurs.map(async function (curseur, k) {
+          await attendre(k * 60);
+          let b;
+          while (!fini && (b = file.shift())) {
+            await construire(b.el, b.el.getBoundingClientRect(), curseur, c, couche);
+            faits++;
+            log.avancer(faits / blocs.length);
+            log.ecrire("[" + String(Math.round((faits / blocs.length) * 100)).padStart(3) + "%] build " + etiquette(b.el) + " … ok");
+          }
+        }));
+      }
+
+      // Barre du haut, onglets et menu de droite d'abord
+      await construireLot(premierLot);
+
+      // Puis la page, écran par écran
+      while (enAttente.length && !fini) {
+        const suivant = enAttente[0];
+        const cible = Math.max(0, Math.min(maxDefilement, suivant.haut - enTete - 30));
+        if (Math.abs(cible - window.scrollY) > 2) {
+          log.ecrire("↓ scroll " + Math.round(cible) + "px", c.accentClair);
+          await defiler(cible, 650);
         }
-        // Le curseur repart
-        await deplacer(curseur, curseur.x < innerWidth / 2 ? -40 : innerWidth + 40, curseur.y + hasard(-120, 120), 600);
-        curseur.el.remove();
-      }));
+        const basVisible = window.scrollY + innerHeight - 30;
+        let lot = enAttente.filter((b) => b.haut >= window.scrollY + enTete - 5 && b.bas <= basVisible);
+        if (!lot.length) lot = [suivant];
+        lot.forEach((b) => enAttente.splice(enAttente.indexOf(b), 1));
+        await construireLot(lot);
+      }
       if (fini) return;
 
-      // Les blocs hors de l'écran apparaissent d'un coup
+      // Les curseurs repartent, la page remonte tout en haut
+      await Promise.all(curseurs.map((curseur) =>
+        deplacer(curseur, curseur.x < innerWidth / 2 ? -40 : innerWidth + 40, curseur.y + hasard(-120, 120), 600)
+          .then(() => curseur.el.remove())));
       tous.forEach((el) => el.classList.remove("swarm-cache"));
-      log.ecrire("✓ swarm rebuilt en " + ((performance.now() - t0) / 1000).toFixed(2) + " s", c.vert);
-      await attendre(1600);
+      log.ecrire("✓ swarm rebuilt en " + ((performance.now() - t0) / 1000).toFixed(1) + " s", c.vert);
+      log.ecrire("↑ retour en haut de page", c.accentClair);
+      await defiler(0, Math.min(2200, 600 + window.scrollY / 3));
+      await attendre(1200);
       await log.element.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: "forwards" }).finished;
       s.terminer();
     })().catch(function () { s.terminer(); });
