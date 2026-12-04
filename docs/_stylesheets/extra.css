@@ -327,29 +327,57 @@
 /* ---------- Barres de compétences ---------- */
 
 .md-typeset .progress {
-    background-color: rgba(16, 38, 61, 0.08);
+    height: 1.4rem;
     border-radius: 999px;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .progress {
-    background-color: rgba(255, 255, 255, 0.08);
 }
 
 .md-typeset .progress-bar {
+    height: 1.4rem;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--cv-navy-light), var(--cv-navy)) !important;
-}
-
-.md-typeset .progress-80plus .progress-bar,
-.md-typeset .progress-100plus .progress-bar {
-    background: linear-gradient(90deg, #b88a17, var(--cv-gold)) !important;
 }
 
 .md-typeset .progress-label {
-    color: #fff;
+    line-height: 1.4rem;
     font-weight: 600;
     font-size: 0.7rem;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Mode clair : tons doux sur fond crème */
+[data-md-color-scheme="default"] .md-typeset .progress {
+    background-color: #ece3d0;
+    box-shadow: inset 0 1px 2px rgba(16, 38, 61, 0.08);
+}
+
+[data-md-color-scheme="default"] .md-typeset .progress-bar {
+    background: linear-gradient(90deg, #a9bdd2, #7f9dbd) !important;
+}
+
+[data-md-color-scheme="default"] .md-typeset .progress-80plus .progress-bar,
+[data-md-color-scheme="default"] .md-typeset .progress-100plus .progress-bar {
+    background: linear-gradient(90deg, #f1d98c, #e2bb4f) !important;
+}
+
+[data-md-color-scheme="default"] .md-typeset .progress-label {
+    color: var(--cv-navy);
+}
+
+/* Mode sombre : contraste plus marqué */
+[data-md-color-scheme="slate"] .md-typeset .progress {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-bar {
+    background: linear-gradient(90deg, #2b5079, #3f6d9e) !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-80plus .progress-bar,
+[data-md-color-scheme="slate"] .md-typeset .progress-100plus .progress-bar {
+    background: linear-gradient(90deg, #b88a17, var(--cv-gold)) !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-label {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 /* ---------- Boutons hors en-tête ---------- */

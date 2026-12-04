@@ -15,7 +15,8 @@ hide:
 <span markdown>:material-map-marker: Chambéry, France</span>
 <span markdown>:material-phone: +33 6 48 84 68 86</span>
 <span markdown>:material-email: [quentin.lorant.018@gmail.com](mailto:quentin.lorant.018@gmail.com)</span>
-<span markdown>:material-github: [quentinlorant](https://github.com/quentinlorant)</span>
+<span markdown>:material-linkedin: [LinkedIn](https://www.linkedin.com/in/quentin-lorant-b33975117/)</span>
+<span markdown>:material-github: [GitHub](https://github.com/quentinlorant)</span>
 </div>
 
 <div class="cv-hero__actions no-print" markdown>
@@ -247,5 +248,5 @@ l'infrastructure** et à la **gestion des tickets**.
 ## Centres d'intérêt
 
 - :material-motorbike: Moto
-- :material-gamepad-variant: Jeux
+- :material-book-open-variant: Jeux de société
 - :material-boxing-glove: Boxe, pour me lancer des défis

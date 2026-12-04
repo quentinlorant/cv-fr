@@ -50,6 +50,8 @@ extra_css:
 extra:
   generator: false
   social:
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/quentin-lorant-b33975117/
     - icon: fontawesome/brands/github
       link: https://github.com/quentinlorant
     - icon: fontawesome/solid/envelope
