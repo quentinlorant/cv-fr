@@ -82,7 +82,7 @@ aussi formaliser des processus et transmettre ce que je sais à mon équipe.
 
     ---
 
-    Workflows n8n, veille de sécurité automatisée, génération de documentation, IA sur base de connaissances.
+    Workflows n8n, veille de sécurité automatisée, génération de documentation, IA sur base de connaissances, Linux et Docker.
 
 </div>
 [//]: # (@formatter:on)

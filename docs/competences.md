@@ -36,6 +36,7 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 - :simple-n8n: n8n : workflows d'automatisation
 - Analyse de données par IA
 - :simple-obsidian: Obsidian : base de connaissances locale
+- :simple-linux: Linux et :simple-docker: Docker : serveur auto-hébergé
 - Génération automatique de documentation
 
 [Voir les projets](projets.md){ .md-button }

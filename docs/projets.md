@@ -9,7 +9,7 @@ Quelques projets que j'ai menés pour automatiser et fiabiliser le travail des �
 
 ## Veille de sécurité automatisée
 
-Mise en place d'une **veille de sécurité automatisée** qui collecte les alertes publiées par le **CERT** et
+Mise en place d'une **veille de sécurité automatisée** qui collecte les alertes publiées par le **CERT-FR** et
 **IT-Connect**, puis les compare à l'**état de l'infrastructure interne** et à son niveau de mise à jour.
 
 L'objectif : repérer rapidement les vulnérabilités qui concernent réellement l'entreprise, sans devoir tout lire à la
@@ -25,9 +25,19 @@ Automatisation de la **génération de la documentation** technique, pour gagner
 Les collaborateurs n'ont plus à se soucier de la mise à jour d'un volume important de documents : elle se fait
 automatiquement.
 
-## Exploitation de l'information par IA
+## Base de connaissances pilotée par IA
 
-Projet d'**optimisation de l'accès à l'information par l'IA**, à partir d'une **source de données locale** :
-une base de connaissances :simple-obsidian: Obsidian.
+Sur un **serveur Linux** personnel, j'héberge mes outils dans des **conteneurs Docker**, dont **:simple-obsidian:
+Obsidian**, un logiciel de prise de notes qui relie les informations entre elles sous forme de réseau.
 
-**Technologies :** IA, Obsidian
+Chaque information que je transmets à l'IA (Claude) devient automatiquement une note complète :
+
+* un **titre** logique et un **descriptif**
+* des **tags** cohérents
+* les **liens** vers les notes existantes, créés automatiquement
+
+**L'intérêt :** au lieu de relire de longs historiques de conversation, ce qui consomme beaucoup de tokens, l'IA
+cherche directement dans la base Obsidian. Le **coût en ressources baisse**, et je garde une trace fiable des actions
+réalisées.
+
+**Technologies :** :simple-linux: Linux, :simple-docker: Docker, Obsidian, IA (Claude)
