@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV – {{ nom }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>{{ style }}</style>
+</head>
+<body>
+<div class="cv">
+
+  <aside class="cote ajuste">
+    <div class="zoom">
+      <img class="photo" src="{{ photo }}" alt="Photo de {{ nom }}">
+
+      <section>
+        <h2>Contact</h2>
+        <ul>
+          {% for c in contacts %}<li>{{ c.icone }} <span>{{ c.texte }}</span></li>{% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Compétences</h2>
+        {% for c in competences %}
+        <div class="barre">
+          <span>{{ c.nom }}</span>
+          <span class="rail"><span class="niveau{% if c.niveau >= 80 %} fort{% endif %}" style="width: {{ c.niveau }}%"></span></span>
+        </div>
+        {% endfor %}
+      </section>
+
+      {% for groupe in etiquettes %}
+      <section>
+        <h2>{{ groupe.titre }}</h2>
+        <div class="etiquettes">
+          {% for e in groupe.elements %}<span>{{ e }}</span>{% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+
+      <section>
+        <h2>Langues &amp; permis</h2>
+        <ul>
+          {% for l in langues %}<li>{{ l.icone }} <span>{{ l.texte }}</span></li>{% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Certifications</h2>
+        <ul>
+          {% for c in certifications %}<li><span class="puce"></span> <span>{{ c.nom }}</span></li>{% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>Centres d'intérêt</h2>
+        <div class="etiquettes">
+          {% for i in interets %}<span>{{ i.texte.split(',')[0] }}</span>{% endfor %}
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <main class="principal">
+    <div class="ajuste">
+      <div class="zoom">
+        <header class="entete">
+          <h1>{{ nom }}</h1>
+          <div class="titre">{{ titre }}</div>
+          {% for p in profil[:2] %}<p>{{ p }}</p>{% endfor %}
+        </header>
+
+        <section>
+          <h2>Expérience professionnelle</h2>
+          {% for p in postes %}
+          <div class="poste{% if p.actuel %} actuel{% endif %}">
+            <div class="ligne"><h3>{{ p.entreprise }} <span>– {{ p.poste }}</span></h3><span class="date">{{ p.date }}</span></div>
+            <ul>
+              {% for puce in p.puces[:puces] %}<li>{{ puce }}</li>{% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </section>
+
+        {% if projets %}
+        <section>
+          <h2>Projets</h2>
+          <ul class="liste-simple">
+            {% for p in projets %}<li><span><strong>{{ p.titre }}</strong> : {{ p.resume }}</span></li>{% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        <section>
+          <h2>Formation</h2>
+          <ul class="liste-simple">
+            {% for f in formation %}
+            <li><span><strong>{{ f.diplome }}</strong> {{ f.description }}{% if f.ecole %} – {{ f.ecole }}{% endif %}</span><span class="date">{{ f.periode }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="site">
+      <span class="icone"><svg viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></span>
+      <span>Pour en savoir plus : <strong>{{ url }}</strong></span>
+    </div>
+  </main>
+
+</div>
+</body>
+</html>

@@ -20,7 +20,8 @@ hide:
 </div>
 
 <div class="cv-hero__actions no-print" markdown>
-<button class="md-button md-button--primary" onclick="window.print()">Télécharger en PDF</button>
+<a class="md-button md-button--primary" href="_assets/pdf/CV-Quentin-Lorant.pdf" download>:material-file-download: CV complet (PDF)</a>
+<a class="md-button" href="_assets/pdf/Profil-Quentin-Lorant.pdf" download>:material-file-account: Profil (PDF)</a>
 [Me contacter](mailto:quentin.lorant.018@gmail.com){ .md-button }
 </div>
 </div>
