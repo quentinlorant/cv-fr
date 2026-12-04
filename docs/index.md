@@ -102,8 +102,8 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 ## Certifications
 
 <div class="cv-badges" markdown>
-<div class="cv-badge" markdown>
-![Badge AWS Certified Cloud Practitioner](https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/images/certification-badges/clf-badge-resized.af6428258905cc1838aa186fb6c543c3a026694c.png)
+<div class="cv-badge cv-badge--grand" markdown>
+![Badge AWS Certified Cloud Practitioner](https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png)
 <span>**AWS Certified Cloud Practitioner**</span>
 </div>
 <div class="cv-badge" markdown>
