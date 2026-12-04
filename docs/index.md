@@ -20,8 +20,8 @@ hide:
 </div>
 
 <div class="cv-hero__actions no-print" markdown>
-[:material-file-download: CV complet (PDF)](_assets/pdf/CV-Quentin-Lorant.pdf){ .md-button .md-button--primary download }
-[:material-file-account: Profil (PDF)](_assets/pdf/Profil-Quentin-Lorant.pdf){ .md-button download }
+<a class="md-button md-button--primary" href="_assets/pdf/CV-Quentin-Lorant.pdf" download>:material-file-download: CV complet (PDF)</a>
+<a class="md-button" href="_assets/pdf/Profil-Quentin-Lorant.pdf" download>:material-file-account: Profil (PDF)</a>
 [Me contacter](mailto:quentin.lorant.018@gmail.com){ .md-button }
 </div>
 </div>

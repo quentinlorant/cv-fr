@@ -2,146 +2,111 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>CV – Quentin Lorant</title>
-<link rel="stylesheet" href="style.css">
+<title>CV – {{ nom }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>{{ style }}</style>
 </head>
 <body>
 <div class="cv">
 
-  <aside class="cote">
-    <img class="photo" src="../docs/_assets/images/profil.jpg" alt="Photo de Quentin Lorant">
+  <aside class="cote ajuste">
+    <div class="zoom">
+      <img class="photo" src="{{ photo }}" alt="Photo de {{ nom }}">
 
-    <section>
-      <h2>Contact</h2>
-      <ul>
-        <li>{{ icone("map-marker") }} Chambéry, France</li>
-        <li>{{ icone("phone") }} +33 6 48 84 68 86</li>
-        <li>{{ icone("email") }} quentin.lorant.018@gmail.com</li>
-        <li>{{ icone("linkedin") }} in/quentin-lorant-b33975117</li>
-        <li>{{ icone("github") }} github.com/quentinlorant</li>
-        <li>{{ icone("motorbike") }} Permis moto et voiture</li>
-      </ul>
-    </section>
+      <section>
+        <h2>Contact</h2>
+        <ul>
+          {% for c in contacts %}<li>{{ c.icone }} <span>{{ c.texte }}</span></li>{% endfor %}
+        </ul>
+      </section>
 
-    <section>
-      <h2>Compétences</h2>
-      {% for nom, niveau in competences %}
-      <div class="barre">
-        <span>{{ nom }}</span>
-        <span class="rail"><span class="niveau{% if niveau >= 80 %} fort{% endif %}" style="width: {{ niveau }}%"></span></span>
-      </div>
+      <section>
+        <h2>Compétences</h2>
+        {% for c in competences %}
+        <div class="barre">
+          <span>{{ c.nom }}</span>
+          <span class="rail"><span class="niveau{% if c.niveau >= 80 %} fort{% endif %}" style="width: {{ c.niveau }}%"></span></span>
+        </div>
+        {% endfor %}
+      </section>
+
+      {% for groupe in etiquettes %}
+      <section>
+        <h2>{{ groupe.titre }}</h2>
+        <div class="etiquettes">
+          {% for e in groupe.elements %}<span>{{ e }}</span>{% endfor %}
+        </div>
+      </section>
       {% endfor %}
-    </section>
 
-    <section>
-      <h2>Automatisation</h2>
-      <div class="etiquettes">
-        <span>n8n</span><span>IA</span><span>Linux</span><span>Docker</span><span>Obsidian</span>
-      </div>
-    </section>
+      <section>
+        <h2>Langues &amp; permis</h2>
+        <ul>
+          {% for l in langues %}<li>{{ l.icone }} <span>{{ l.texte }}</span></li>{% endfor %}
+        </ul>
+      </section>
 
-    <section>
-      <h2>Langues</h2>
-      <ul>
-        <li>{{ icone("translate") }} Français : langue maternelle</li>
-        <li>{{ icone("translate") }} Anglais : C1 (TOEIC 945)</li>
-      </ul>
-    </section>
+      <section>
+        <h2>Certifications</h2>
+        <ul>
+          {% for c in certifications %}<li><span class="puce"></span> <span>{{ c.nom }}</span></li>{% endfor %}
+        </ul>
+      </section>
 
-    <section>
-      <h2>Certifications</h2>
-      <ul>
-        <li>{{ icone("certificate") }} AWS Certified Cloud Practitioner</li>
-        <li>{{ icone("certificate") }} Fortinet NSE 1</li>
-        <li>{{ icone("certificate") }} Fortinet NSE 2</li>
-        <li>{{ icone("certificate") }} Veeam Backup &amp; Replication</li>
-        <li>{{ icone("certificate") }} Veeam Data Platform (Veeam ONE)</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Centres d'intérêt</h2>
-      <div class="etiquettes">
-        <span>Moto</span><span>Boxe</span><span>Jeux de société</span>
-      </div>
-    </section>
+      <section>
+        <h2>Centres d'intérêt</h2>
+        <div class="etiquettes">
+          {% for i in interets %}<span>{{ i.texte.split(',')[0] }}</span>{% endfor %}
+        </div>
+      </section>
+    </div>
   </aside>
 
   <main class="principal">
-    <header class="entete">
-      <h1>Quentin Lorant</h1>
-      <div class="titre">Ingénieur système &amp; réseau</div>
-      <p>Je conçois, sécurise et fais évoluer les infrastructures informatiques des entreprises : <strong>audits de
-      sécurité</strong>, <strong>refontes complètes</strong> de réseaux et de systèmes d'information, <strong>mises en
-      production</strong>. Formé en alternance à la suite d'une reconversion, j'ai <strong>dix ans d'expérience</strong>,
-      de l'administration système et réseau aux infrastructures cloud et hybrides.</p>
-    </header>
+    <div class="ajuste">
+      <div class="zoom">
+        <header class="entete">
+          <h1>{{ nom }}</h1>
+          <div class="titre">{{ titre }}</div>
+          {% for p in profil[:2] %}<p>{{ p }}</p>{% endfor %}
+        </header>
 
-    <section>
-      <h2>Expérience professionnelle</h2>
+        <section>
+          <h2>Expérience professionnelle</h2>
+          {% for p in postes %}
+          <div class="poste{% if p.actuel %} actuel{% endif %}">
+            <div class="ligne"><h3>{{ p.entreprise }} <span>– {{ p.poste }}</span></h3><span class="date">{{ p.date }}</span></div>
+            <ul>
+              {% for puce in p.puces[:puces] %}<li>{{ puce }}</li>{% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </section>
 
-      <div class="poste actuel">
-        <div class="ligne"><h3>Wiismile <span>– Ingénieur système &amp; réseau</span></h3><span class="date">Mai 2026 – janv. 2027</span></div>
-        <ul>
-          <li>Audit de sécurité et remontée des points critiques</li>
-          <li>Refonte complète de la solution informatique et de sa sécurité</li>
-          <li>Choix du futur matériel : validation des devis et négociation avec les fournisseurs</li>
-        </ul>
+        {% if projets %}
+        <section>
+          <h2>Projets</h2>
+          <ul class="liste-simple">
+            {% for p in projets %}<li><span><strong>{{ p.titre }}</strong> : {{ p.resume }}</span></li>{% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        <section>
+          <h2>Formation</h2>
+          <ul class="liste-simple">
+            {% for f in formation %}
+            <li><span><strong>{{ f.diplome }}</strong> {{ f.description }}{% if f.ecole %} – {{ f.ecole }}{% endif %}</span><span class="date">{{ f.periode }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
       </div>
-
-      <div class="poste">
-        <div class="ligne"><h3>Neoteem <span>– Ingénieur réseau</span></h3><span class="date">Sept. 2025 – févr. 2026</span></div>
-        <ul>
-          <li>Refonte du réseau informatique, de l'analyse de l'existant à la mise en production</li>
-          <li>Rédaction de la documentation technique et des comptes rendus</li>
-        </ul>
-      </div>
-
-      <div class="poste">
-        <div class="ligne"><h3>Capgemini <span>– Ingénieur réseau infrastructure</span></h3><span class="date">Mars 2023 – juin 2025</span></div>
-        <ul>
-          <li>Conception d'infrastructures cloud et hybrides pour plusieurs clients</li>
-          <li>Déploiements, gestion de crise, création de processus et formation des équipes</li>
-        </ul>
-      </div>
-
-      <div class="poste">
-        <div class="ligne"><h3>Mon-Infra <span>– Administrateur sécurité et réseau</span></h3><span class="date">2020 – 2022</span></div>
-        <ul>
-          <li>Maintien du réseau et de sa sécurité, gestion des projets de développement</li>
-          <li>Avant-vente et déploiements : Wi-Fi, datacenter, migrations, VoIP</li>
-        </ul>
-      </div>
-
-      <div class="poste">
-        <div class="ligne"><h3>Kalhyge <span>– Administrateur système &amp; réseau</span></h3><span class="date">2016 – 2020 · alternance</span></div>
-        <ul>
-          <li>Administration du réseau et des serveurs Windows (GPO, règles de sécurité)</li>
-          <li>Rédaction de procédures pour sécuriser les méthodes de travail</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Projets</h2>
-      <ul class="liste-simple">
-        <li><span><strong>Veille de sécurité automatisée</strong> : alertes CERT-FR comparées à l'infrastructure (n8n, IA)</span></li>
-        <li><span><strong>Génération automatique de documentation</strong> pour fiabiliser et alléger les mises à jour</span></li>
-        <li><span><strong>Base de connaissances pilotée par IA</strong> : Obsidian sur serveur Linux et Docker</span></li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>Formation</h2>
-      <ul class="liste-simple">
-        <li><span><strong>Master 2</strong> Expert en ingénierie de la sécurité informatique – IPI, Groupe IGS</span><span class="date">2020 – 2021</span></li>
-        <li><span><strong>Master 1</strong> Administration système et réseau – IPI, Groupe IGS</span><span class="date">2018 – 2020</span></li>
-        <li><span><strong>BTS</strong> Technicien supérieur en technologies numériques – IPI, Groupe IGS</span><span class="date">2016 – 2018</span></li>
-      </ul>
-    </section>
+    </div>
 
     <div class="site">
-      {{ icone("web") }} <span>Pour en savoir plus : <strong>{{ url }}</strong></span>
+      <span class="icone"><svg viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></span>
+      <span>Pour en savoir plus : <strong>{{ url }}</strong></span>
     </div>
   </main>
 

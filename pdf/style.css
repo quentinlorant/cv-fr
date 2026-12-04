@@ -101,9 +101,13 @@ h2 {
     background: linear-gradient(170deg, var(--sapin-clair) 0%, var(--sapin) 100%);
     color: #e9ece9;
     padding: 11mm 7mm 8mm;
+    overflow: hidden;
+}
+
+.cote .zoom {
     display: flex;
     flex-direction: column;
-    gap: 6mm;
+    gap: 5.5mm;
 }
 
 .cote .photo {
@@ -178,10 +182,21 @@ h2 {
 }
 
 .principal {
-    padding: 12mm 10mm 8mm 9mm;
+    padding: 12mm 10mm 7mm 9mm;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 297mm;
+}
+
+.principal .ajuste {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.principal .zoom {
     display: flex;
     flex-direction: column;
-    gap: 6mm;
+    gap: 5.5mm;
 }
 
 .entete h1 {
@@ -272,7 +287,7 @@ h2 {
 }
 
 .cv .site {
-    margin-top: auto;
+    margin-top: 3mm;
     padding-top: 3mm;
     border-top: 1px solid rgba(15, 28, 22, 0.12);
 }
@@ -340,11 +355,37 @@ h2 {
 
 .profil .corps {
     flex: 1;
-    padding: 10mm 14mm 9mm;
+    min-height: 0;
+    overflow: hidden;
+    padding: 10mm 14mm 4mm;
+    font-size: 10pt;
+}
+
+.profil .corps .zoom {
     display: flex;
     flex-direction: column;
     gap: 7mm;
-    font-size: 10pt;
+}
+
+.profil .pied {
+    padding: 0 14mm 9mm;
+}
+
+.espace {
+    margin-top: 6mm;
+}
+
+.puce {
+    width: 1.6mm;
+    height: 1.6mm;
+    border-radius: 50%;
+    background: var(--sable);
+    margin: 1.5mm 0.6mm 0;
+    flex-shrink: 0;
+}
+
+.cote .puce {
+    background: var(--sable-clair);
 }
 
 .profil .corps p + p {
@@ -401,7 +442,6 @@ h2 {
 }
 
 .profil .site {
-    margin-top: auto;
     padding: 4mm;
     border-radius: 2.5mm;
     background: rgba(63, 138, 98, 0.08);
