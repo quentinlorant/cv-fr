@@ -16,9 +16,9 @@
 
   const CODE = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
                 "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
-  const NB_EQUIPES = 6;          // équipes de souris travaillant en parallèle
+  const NB_EQUIPES = 8;          // équipes de souris travaillant en parallèle
   const TAILLE_EQUIPE = 3;       // souris par équipe
-  const FRAPPE = 110;            // caractères tapés par seconde et par souris
+  const FRAPPE = 240;            // caractères tapés par seconde et par souris
 
   let position = 0;
   let session = null;
@@ -197,7 +197,7 @@
       const dx = this.x, dy = this.y;
       // Petite courbe pour un mouvement plus naturel
       const cx = (dx + x) / 2 + hasard(-60, 60), cy = (dy + y) / 2 + hasard(-60, 60);
-      return tween(duree || Math.min(650, 180 + Math.hypot(x - dx, y - dy) / 2.2), (k) => {
+      return tween(duree || Math.min(420, 140 + Math.hypot(x - dx, y - dy) / 3), (k) => {
         if (jeton !== this.jeton) return false;
         const u = 1 - k;
         this.placer(u * u * dx + 2 * u * k * cx + k * k * x, u * u * dy + 2 * u * k * cy + k * k * y);
@@ -208,8 +208,8 @@
         width: "20px", height: "20px", borderRadius: "50%", border: `2px solid ${c.accent}`, zIndex: 1002, pointerEvents: "none" }, couche);
       onde.animate([{ transform: "scale(.3)", opacity: 1 }, { transform: "scale(1.8)", opacity: 0 }], { duration: 420 })
         .finished.then(() => onde.remove());
-      this.el.firstChild.animate([{ transform: "scale(1)" }, { transform: "scale(.8)" }, { transform: "scale(1)" }], { duration: 160 });
-      await attendre(110);
+      this.el.firstChild.animate([{ transform: "scale(1)" }, { transform: "scale(.8)" }, { transform: "scale(1)" }], { duration: 140 });
+      await attendre(70);
     }
     partir() {
       this.forme("fleche");
@@ -310,7 +310,7 @@
     await souris.clic(ctx.c, ctx.couche);
     souris.forme("texte");
     const total = tache.texte.length;
-    const duree = Math.max(160, (total / FRAPPE) * 1000);
+    const duree = Math.max(100, (total / FRAPPE) * 1000);
     await tween(duree, function (_, k) {
       if (ctx.fini()) return false;
       const n = Math.round(total * k);
@@ -343,14 +343,14 @@
     suivre();
     await souris.clic(ctx.c, ctx.couche);
     const jeton = souris.jeton + 1;
-    const trajet = souris.aller(r.left + r.width * 0.3, r.top + r.height * 0.3, hasard(500, 750));
+    const trajet = souris.aller(r.left + r.width * 0.3, r.top + r.height * 0.3, hasard(320, 480));
     while (souris.jeton === jeton && !ctx.fini()) { suivre(); await image(); if (Math.hypot(souris.x - (r.left + r.width * 0.3), souris.y - (r.top + r.height * 0.3)) < 1) break; }
     await trajet;
     // Dépôt
     fantome.animate([{ transform: `translate(${r.left}px, ${r.top}px) scale(1.12)` }, { transform: `translate(${r.left}px, ${r.top}px) scale(1)` }],
       { duration: 220, easing: "cubic-bezier(.2,1.6,.4,1)", fill: "forwards" });
     await souris.clic(ctx.c, ctx.couche);
-    await attendre(120);
+    await attendre(60);
     tache.annuler();
     fantome.remove();
     souris.forme("fleche");
@@ -363,7 +363,7 @@
     souris.forme("main");
     await souris.clic(ctx.c, ctx.couche);
     const largeur = fin.width;
-    await tween(Math.max(450, largeur * 1.1), function (k) {
+    await tween(Math.max(300, largeur * 0.6), function (k) {
       if (ctx.fini()) return false;
       souris.placer(r.left + largeur * k, r.top + r.height / 2);
       tache.el.style.clipPath = `inset(0 ${100 - k * 100}% 0 0)`;
@@ -377,7 +377,7 @@
     const r = tache.el.getBoundingClientRect();
     await souris.aller(r.left, r.top);
     await souris.clic(ctx.c, ctx.couche);
-    await tween(Math.max(300, r.width * 0.9), function (k) {
+    await tween(Math.max(200, r.width * 0.5), function (k) {
       if (ctx.fini()) return false;
       souris.placer(r.left + r.width * k, r.top);
       tache.el.style.transform = `scaleX(${k})`;
@@ -385,32 +385,52 @@
     tache.annuler();
   }
 
+  // Lignes de fuite : chaque cadre prolonge ses bords sur toute la page, et elles restent
+  // affichées jusqu'à la fin du rebuild (dans le repère de la page, elles défilent avec elle).
+  function ligneDeFuite(ctx, sens, valeur, origine) {
+    const cle = sens + Math.round(valeur / 3);
+    if (ctx.lignes.has(cle)) {
+      const existante = ctx.lignes.get(cle);
+      existante.animate([{ opacity: 1 }, { opacity: 0.45 }], { duration: 500 });   // rappel de l'alignement
+      return;
+    }
+    const c = ctx.c;
+    const horizontale = sens === "h";
+    const ligne = creer("div", Object.assign({ position: "absolute", pointerEvents: "none", opacity: 0.45,
+      background: `linear-gradient(${horizontale ? "90deg" : "180deg"}, transparent, rgba(${c.rgb}, .9) 15%, rgba(${c.rgb}, .9) 85%, transparent)` },
+      horizontale ? { left: 0, width: "100%", height: "1px", top: valeur + "px", transformOrigin: origine + "px 0" }
+                  : { top: 0, height: "100%", width: "1px", left: valeur + "px", transformOrigin: "0 " + origine + "px" }), ctx.calque);
+    ligne.animate([{ transform: horizontale ? "scaleX(0)" : "scaleY(0)", opacity: 1 }, { transform: "none", opacity: 0.45 }],
+      { duration: 450, easing: "cubic-bezier(.2,.8,.2,1)" });
+    ctx.lignes.set(cle, ligne);
+  }
+
   async function cadre(souris, el, ctx) {
     const r = el.getBoundingClientRect();
     const c = ctx.c, couche = ctx.couche;
+    const y = window.scrollY;
     await souris.aller(r.left, r.top);
     await souris.clic(c, couche);
-    const guides = [
-      creer("div", { position: "fixed", left: 0, right: 0, top: r.top + "px", height: "1px", background: `rgba(${c.rgb}, .55)`, zIndex: 1001, pointerEvents: "none" }, couche),
-      creer("div", { position: "fixed", top: 0, bottom: 0, left: r.left + "px", width: "1px", background: `rgba(${c.rgb}, .55)`, zIndex: 1001, pointerEvents: "none" }, couche),
-    ];
+    ligneDeFuite(ctx, "h", r.top + y, r.left);
+    ligneDeFuite(ctx, "v", r.left, r.top + y);
     const boite = creer("div", { position: "fixed", left: r.left + "px", top: r.top + "px", width: "0px", height: "0px",
       border: `1.5px dashed ${c.accent}`, background: `rgba(${c.rgb}, .07)`, borderRadius: "6px",
       zIndex: 1001, pointerEvents: "none", boxSizing: "border-box" }, couche);
     const cote = creer("div", { position: "fixed", left: r.left + "px", top: r.top - 18 + "px", padding: "0 4px",
       color: "#0d1411", background: c.accent, borderRadius: "3px", zIndex: 1002, pointerEvents: "none" }, couche);
     cote.className = "swarm-mono";
-    await tween(Math.min(520, 200 + (r.width + r.height) / 5), function (k) {
+    await tween(Math.min(380, 150 + (r.width + r.height) / 7), function (k) {
       if (ctx.fini()) return false;
       souris.placer(r.left + r.width * k, r.top + r.height * k);
       boite.style.width = r.width * k + "px";
       boite.style.height = r.height * k + "px";
       cote.textContent = Math.round(r.width * k) + " × " + Math.round(r.height * k);
     });
-    guides.forEach((g) => g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }));
+    ligneDeFuite(ctx, "h", r.bottom + y, r.right);
+    ligneDeFuite(ctx, "v", r.right, r.bottom + y);
     return function retirer() {
       [boite, cote].forEach((x) => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" }));
-      setTimeout(() => { boite.remove(); cote.remove(); guides.forEach((g) => g.remove()); }, 320);
+      setTimeout(() => { boite.remove(); cote.remove(); }, 320);
     };
   }
 
@@ -448,6 +468,8 @@
     const c = couleurs();
     const style = injecterStyles(c);
     const couche = creer("div", { position: "fixed", inset: 0, zIndex: 1000, pointerEvents: "none" });
+    const calque = creer("div", { position: "absolute", left: 0, top: 0, width: "100%", zIndex: 999, pointerEvents: "none",
+      height: document.documentElement.scrollHeight + "px", overflow: "hidden" });
     const tous = [...document.querySelectorAll(SELECTEUR)];
     const visibles = tous.filter(function (el) {
       const r = el.getBoundingClientRect();
@@ -465,6 +487,7 @@
         tous.forEach((el) => { el.classList.remove("swarm-cache"); el.getAnimations().forEach((a) => a.cancel()); });
         document.documentElement.classList.remove("swarm-actif");
         couche.remove();
+        calque.remove();
         style.remove();
         document.querySelectorAll(".swarm-bouton").forEach((b) => b.remove());
         session = null;
@@ -481,7 +504,7 @@
                       { opacity: 0, filter: "blur(8px)", transform: `translate(${hasard(-40, 40)}px, ${hasard(-60, -10)}px) scale(.96)` }],
             { duration: 700, delay: i * 12, easing: "ease-in", fill: "forwards" });
         });
-        await particules(visibles, c, 1600);
+        await particules(visibles, c, 1300);
       }
       if (fini) return;
       tous.forEach((el) => { el.classList.add("swarm-cache"); el.getAnimations().forEach((a) => a.cancel()); });
@@ -501,7 +524,7 @@
       // 3. La nuée reconstruit toute la page, en descendant au fur et à mesure
       await defiler(0, 500);
       const log = journal(c, couche);
-      const ctx = { c: c, couche: couche, log: log, annulations: annulations, fini: () => fini };
+      const ctx = { c: c, couche: couche, calque: calque, lignes: new Map(), log: log, annulations: annulations, fini: () => fini };
       const t0 = performance.now();
       const estFixe = (el) => !!el.closest(".md-header, .md-tabs, .md-sidebar");
       const blocs = tous
@@ -526,7 +549,7 @@
       async function construireLot(lot) {
         const file = lot.slice();
         await Promise.all(equipes.map(async function (equipe, k) {
-          await attendre(k * 120);
+          await attendre(k * 60);
           let b;
           while (!fini && (b = file.shift())) {
             await construireBloc(b, equipe, ctx);
@@ -546,7 +569,7 @@
         const cible = Math.max(0, Math.min(maxDefilement, suivant.haut - enTete - 30));
         if (Math.abs(cible - window.scrollY) > 2) {
           log.ecrire("↓ scroll " + Math.round(cible) + "px", c.accentClair);
-          await defiler(cible, 650);
+          await defiler(cible, 450);
         }
         const basVisible = window.scrollY + innerHeight - 30;
         let lot = enAttente.filter((b) => b.haut >= window.scrollY + enTete - 5 && b.bas <= basVisible);
@@ -561,7 +584,8 @@
       tous.forEach((el) => el.classList.remove("swarm-cache"));
       log.ecrire("✓ swarm rebuilt en " + ((performance.now() - t0) / 1000).toFixed(1) + " s", c.vert);
       log.ecrire("↑ retour en haut de page", c.accentClair);
-      await defiler(0, Math.min(2200, 600 + window.scrollY / 3));
+      calque.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1500, delay: 400, fill: "forwards" });
+      await defiler(0, Math.min(1800, 500 + window.scrollY / 4));
       await attendre(1200);
       await log.element.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: "forwards" }).finished;
       s.terminer();
