@@ -58,7 +58,7 @@ cv-fr/
 │   ├── index.md                # Page « Parcours »
 │   ├── competences.md          # Page « Compétences »
 │   ├── projets.md              # Page « Projets »
-│   ├── _assets/images/         # Photo de profil
+│   ├── _assets/images/         # Photo de profil et icône de l'onglet (favicon.svg)
 │   ├── _stylesheets/
 │   │   ├── extra.css           # Thème : couleurs, en-tête, frise, cartes, badges…
 │   │   └── progress-bar.css    # Style de base des barres de compétences

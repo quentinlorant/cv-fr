@@ -16,7 +16,7 @@ theme:
   language: fr
   icon:
     logo: material/server-network
-  favicon: _assets/images/profil.jpg
+  favicon: _assets/images/favicon.svg
   font:
     text: Inter
     code: JetBrains Mono
