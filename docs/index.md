@@ -93,7 +93,19 @@ aussi formaliser des processus et transmettre ce que je sais à mon équipe.
 ///
 [//]: # (@formatter:on)
 
-<!-- À compléter : missions et outils chez Wiismile -->
+J'ai pris en charge la **sécurité** et la **refonte du système d'information** de l'entreprise, de l'audit
+jusqu'au choix du futur matériel.
+
+* **Audit de sécurité** de l'infrastructure et remontée des points critiques
+* **Refonte complète** de la solution informatique et de sa sécurité
+* Proposition d'**axes d'amélioration**
+* Choix du futur matériel : validation des devis et **négociation** avec les fournisseurs
+
+Au quotidien :
+
+* Administration et supervision du réseau et des systèmes (switchs, pare-feu, Wi-Fi, serveurs)
+* Gestion des incidents et des demandes
+* Rédaction de la documentation technique
 
 ### Neoteem – Ingénieur réseau
 
@@ -103,7 +115,11 @@ aussi formaliser des processus et transmettre ce que je sais à mon équipe.
 ///
 [//]: # (@formatter:on)
 
-<!-- À compléter : missions et outils chez Neoteem -->
+Recruté pour **refondre le réseau informatique** de l'entreprise, j'ai mené le projet de bout en bout.
+
+* Analyse du réseau existant et de la solution interne en place
+* Conception et déploiement d'une **nouvelle solution**
+* **Mise en production** réalisée avant la fin de ma mission
 
 ### Capgemini – Ingénieur réseau infrastructure
 
