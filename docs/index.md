@@ -1,19 +1,32 @@
 ---
 hide:
   - navigation
+  - toc
 ---
 
-# CV
+<div class="cv-hero" markdown>
+<div class="cv-hero__photo" markdown>
+![Photo de Quentin Lorant](_assets/images/profil.jpg)
+</div>
+<div class="cv-hero__info" markdown>
+<h1>Quentin Lorant</h1>
+<p class="cv-hero__title">Ingénieur système &amp; réseau</p>
 
-<button class="md-button md-button--primary no-print" onclick="window.print()">:material-file-pdf-box: Télécharger en PDF</button>
+<div class="cv-hero__contacts" markdown>
+<span markdown>:material-map-marker: Chambéry, France</span>
+<span markdown>:material-phone: +33 6 48 84 68 86</span>
+<span markdown>:material-email: [quentin.lorant.018@gmail.com](mailto:quentin.lorant.018@gmail.com)</span>
+<span markdown>:material-github: [quentinlorant](https://github.com/quentinlorant)</span>
+</div>
+
+<div class="cv-hero__actions no-print" markdown>
+<button class="md-button md-button--primary" onclick="window.print()">Télécharger en PDF</button>
+[Me contacter](mailto:quentin.lorant.018@gmail.com){ .md-button }
+</div>
+</div>
+</div>
 
 ## Profil
-
-<div class="grid" markdown>
-<figure markdown="span">
-![Photo de Quentin Lorant](_assets/images/profil.jpg){ .photo-profil }
-</figure>
-<div markdown>
 
 **Ingénieur système & réseau**, je conçois, sécurise et fais évoluer les infrastructures informatiques des
 entreprises : **audits de sécurité**, **refontes complètes** de réseaux et de systèmes d'information, **mises en
@@ -25,31 +38,14 @@ peut l'être, de la veille de sécurité à la documentation.
 
 Au contact direct des clients, j'aime formaliser des processus et transmettre ce que je sais à mon équipe.
 
-</div>
-</div>
-
-## Coordonnées
-
-[//]: # (@formatter:off)
-<div class="grid cards" markdown>
-
-- :material-account:{ .lg .middle } &nbsp; __LORANT__ Quentin
-- :material-map-marker:{ .lg .middle } &nbsp; Chambéry, France
-- :material-phone:{ .lg .middle } &nbsp; +33 6 48 84 68 86
-- :material-email:{ .lg .middle } &nbsp; [quentin.lorant.018@gmail.com](mailto:quentin.lorant.018@gmail.com)
-- :material-github:{ .lg .middle } &nbsp; [Profil GitHub](https://github.com/quentinlorant)
-- :material-motorbike:{ .lg .middle } &nbsp; Permis moto et voiture
-
-</div>
-[//]: # (@formatter:on)
-
-### Langues
+## Langues & permis
 
 [//]: # (@formatter:off)
 <div class="grid cards" markdown>
 
 - :flag_fr:{ .lg .middle } &nbsp; Français : langue maternelle
 - :flag_gb:{ .lg .middle } &nbsp; Anglais : C1 (TOEIC 945)
+- :material-motorbike:{ .lg .middle } &nbsp; Permis moto et voiture
 
 </div>
 [//]: # (@formatter:on)
@@ -113,15 +109,14 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
 ## Expérience professionnelle
 
+<div class="cv-timeline" markdown>
+
 ### Wiismile – Ingénieur système & réseau
+
+<span class="cv-date cv-date--current">De mai 2026 à janvier 2027</span>
 
 _Comité d'entreprise externalisé pour les TPE et PME, basé à Montmélian (Savoie)._
 
-[//]: # (@formatter:off)
-/// admonition | De mai 2026 à janvier 2027
-    type: tip
-///
-[//]: # (@formatter:on)
 
 J'ai pris en charge la **sécurité** et la **refonte du système d'information** de l'entreprise, de l'audit
 jusqu'au choix du futur matériel.
@@ -139,14 +134,11 @@ Au quotidien :
 
 ### Neoteem – Ingénieur réseau
 
+<span class="cv-date">De septembre 2025 à février 2026</span>
+
 _Éditeur français basé à Meylan (Isère), qui développe Lojii : un ERP pour les professionnels de l'immobilier,
 notamment les syndics de copropriété, intégré nativement à Google Workspace._
 
-[//]: # (@formatter:off)
-/// admonition | De septembre 2025 à février 2026
-    type: note
-///
-[//]: # (@formatter:on)
 
 Recruté pour **refondre le réseau informatique** de l'entreprise, j'ai mené le projet de bout en bout.
 
@@ -157,13 +149,10 @@ Recruté pour **refondre le réseau informatique** de l'entreprise, j'ai mené l
 
 ### Capgemini – Ingénieur réseau infrastructure
 
+<span class="cv-date">De mars 2023 à juin 2025</span>
+
 _Groupe international de conseil et de services numériques._
 
-[//]: # (@formatter:off)
-/// admonition | De mars 2023 à juin 2025
-    type: note
-///
-[//]: # (@formatter:on)
 
 Au sein de différentes équipes, j'ai conçu des **infrastructures cloud et hybrides** pour plusieurs clients, tout en
 assurant le maintien du réseau et sa **sécurité**.
@@ -175,13 +164,10 @@ assurant le maintien du réseau et sa **sécurité**.
 
 ### Mon-Infra – Administrateur sécurité et réseau
 
+<span class="cv-date">De 2020 à 2022 (alternance la première année)</span>
+
 _Société de conseil et de services informatiques pour les TPE, PME et entreprises de taille moyenne, en Île-de-France._
 
-[//]: # (@formatter:off)
-/// admonition | De 2020 à 2022 (alternance la première année)
-    type: note
-///
-[//]: # (@formatter:on)
 
 Chargé de maintenir le réseau et sa sécurité, j'étais aussi responsable de la **gestion des projets de
 développement**. En contact avec les clients, j'ai rédigé des **propositions d'avant-vente** en réponse à des appels
@@ -197,19 +183,18 @@ Missions réalisées :
 
 ### Kalhyge – Administrateur système & réseau
 
+<span class="cv-date">De 2016 à 2020 (alternance)</span>
+
 _Groupe de location et d'entretien de textiles et d'équipements d'hygiène pour les professionnels._
 
-[//]: # (@formatter:off)
-/// admonition | De 2016 à 2020 (alternance)
-    type: note
-///
-[//]: # (@formatter:on)
 
 En tant qu'administrateur réseau de l'entreprise, j'ai maintenu le réseau grâce à un **contrôle détaillé de
 l'infrastructure** et à la **gestion des tickets**.
 
 * Administration des serveurs Windows : rédaction des **GPO** et des règles de sécurité pour l'accès des utilisateurs
 * Rédaction de **procédures** pour sécuriser les méthodes de travail
+
+</div>
 
 ## Formation
 

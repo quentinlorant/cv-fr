@@ -10,19 +10,22 @@ theme:
   icon:
     logo: material/server-network
   favicon: _assets/images/profil.jpg
+  font:
+    text: Inter
+    code: JetBrains Mono
 
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: amber
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Passer en mode sombre
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: amber
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Passer en mode clair
