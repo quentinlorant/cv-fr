@@ -141,10 +141,11 @@ h2 {
 
 .barre {
     display: grid;
-    grid-template-columns: 1fr 22mm;
+    grid-template-columns: 1fr 14mm;
     align-items: center;
     gap: 2mm;
-    font-size: 7.8pt;
+    font-size: 7.6pt;
+    line-height: 1.25;
     margin-bottom: 1.1mm;
 }
 

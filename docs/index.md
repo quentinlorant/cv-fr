@@ -84,7 +84,7 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
     ---
 
-    Office 365, téléphonie 3CX et déploiements VoIP.
+    Office 365, téléphonie 3CX et Ringover, déploiements VoIP.
 
 - :material-robot:{ .lg .middle } __Automatisation & IA__
 
