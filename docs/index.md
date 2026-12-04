@@ -1,11 +1,183 @@
-# Quentin Lorant
+---
+hide:
+  - navigation
+---
+
+# CV
 
 ## Profil
 
-Texte de présentation à venir.
+<div class="grid" markdown>
+<figure markdown="span">
+![Photo de Quentin Lorant](_assets/images/profil.jpg){ .photo-profil }
+</figure>
+<div markdown>
 
-## Expériences
+**Ingénieur réseau & infrastructure**, j'ai découvert l'informatique en **alternance** à la suite d'une
+reconversion professionnelle. Après six ans d'expérience à Paris en administration **système**, **réseau** et
+**sécurité**, j'ai choisi de développer mes compétences en dehors de la capitale, à Chambéry.
+
+J'ai l'habitude de travailler au contact direct des clients : avant-vente, déploiements, gestion de crise. J'aime
+aussi formaliser des processus et transmettre ce que je sais à mon équipe.
+
+</div>
+</div>
+
+## Coordonnées
+
+[//]: # (@formatter:off)
+<div class="grid cards" markdown>
+
+- :material-account:{ .lg .middle } &nbsp; __LORANT__ Quentin
+- :material-map-marker:{ .lg .middle } &nbsp; Chambéry, France
+- :material-phone:{ .lg .middle } &nbsp; +33 6 48 84 68 86
+- :material-email:{ .lg .middle } &nbsp; [quentin.lorant.018@gmail.com](mailto:quentin.lorant.018@gmail.com)
+- :material-github:{ .lg .middle } &nbsp; [Profil GitHub](https://github.com/quentinlorant)
+- :material-motorbike:{ .lg .middle } &nbsp; Permis moto et voiture
+
+</div>
+[//]: # (@formatter:on)
+
+### Langues
+
+[//]: # (@formatter:off)
+<div class="grid cards" markdown>
+
+- :flag_fr:{ .lg .middle } &nbsp; Français : langue maternelle
+- :flag_gb:{ .lg .middle } &nbsp; Anglais : niveau à préciser
+
+</div>
+[//]: # (@formatter:on)
+
+## Domaines d'expertise
+
+[//]: # (@formatter:off)
+<div class="grid cards" markdown>
+
+- :material-lan:{ .lg .middle } __Réseau & sécurité__
+
+    ---
+
+    Cisco, Fortinet, supervision, déploiements Wi-Fi et équipements réseau.
+
+- :material-server:{ .lg .middle } __Systèmes & virtualisation__
+
+    ---
+
+    Windows Server, VMware, vCenter, Veeam, datacenters.
+
+- :material-cloud:{ .lg .middle } __Cloud__
+
+    ---
+
+    Infrastructures cloud et hybrides : AWS et cloud privé.
+
+- :material-phone-voip:{ .lg .middle } __Collaboration & téléphonie__
+
+    ---
+
+    Office 365, téléphonie 3CX et déploiements VoIP.
+
+</div>
+[//]: # (@formatter:on)
+
+[Voir le détail des compétences](competences.md){ .md-button }
+
+## Expérience professionnelle
+
+[//]: # (@formatter:off)
+/// admonition | Mi-2025 à aujourd'hui : à compléter
+    type: warning
+Cette période doit encore être ajoutée.
+///
+[//]: # (@formatter:on)
+
+### Capgemini – Ingénieur réseau infrastructure
+
+[//]: # (@formatter:off)
+/// admonition | De 2023 à 2025
+    type: note
+///
+[//]: # (@formatter:on)
+
+Au sein de différentes équipes, j'ai conçu des **infrastructures cloud et hybrides** pour plusieurs clients, tout en
+assurant le maintien du réseau et sa **sécurité**.
+
+* Participation à plusieurs **déploiements**, en contact direct avec les clients
+* Gestion de **situations de crise**
+* Création de **processus** et maintien des connaissances dans l'équipe par des **formations**
+* Propositions d'amélioration, aussi bien sur les systèmes que sur nos modes de fonctionnement
+
+### Mon-Infra – Administrateur sécurité et réseau
+
+[//]: # (@formatter:off)
+/// admonition | De 2020 à 2022
+    type: note
+///
+[//]: # (@formatter:on)
+
+Chargé de maintenir le réseau et sa sécurité, j'étais aussi responsable de la **gestion des projets de
+développement**. En contact avec les clients, j'ai rédigé des **propositions d'avant-vente** en réponse à des appels
+d'offres, puis déployé les solutions dans leurs entreprises.
+
+Missions réalisées :
+
+* Déploiement Wi-Fi
+* Déploiement de datacenter
+* Migration de clients
+* Gestion de serveurs et de VM
+* Déploiement VoIP et d'équipements réseau
+
+### Kalhyge – Administrateur système & réseau
+
+[//]: # (@formatter:off)
+/// admonition | De 2016 à 2020 (alternance)
+    type: note
+///
+[//]: # (@formatter:on)
+
+En tant qu'administrateur réseau de l'entreprise, j'ai maintenu le réseau grâce à un **contrôle détaillé de
+l'infrastructure** et à la **gestion des tickets**.
+
+* Administration des serveurs Windows : rédaction des **GPO** et des règles de sécurité pour l'accès des utilisateurs
+* Rédaction de **procédures** pour sécuriser les méthodes de travail
 
 ## Formation
 
-## Compétences
+[//]: # (@formatter:off)
+<div class="grid cards" markdown>
+
+- :fontawesome-solid-graduation-cap:{ .lg .middle } __2020–2021 : Master 2__
+
+    ---
+
+    _IPI – Groupe IGS_
+
+    Expert en ingénierie de la sécurité informatique : normes ITIL, législation informatique (RGPD) et gestion de
+    projet (processus ISO 27001).
+
+- :fontawesome-solid-graduation-cap:{ .lg .middle } __2018–2020 : Master 1__
+
+    ---
+
+    _IPI – Groupe IGS_
+
+    Administration système et réseau, pour approfondir le fonctionnement des réseaux. Premières bases de la gestion de
+    projet.
+
+- :fontawesome-solid-graduation-cap:{ .lg .middle } __2016–2018 : BTS__
+
+    ---
+
+    _IPI – Groupe IGS, Paris 10e_
+
+    Technicien supérieur en technologies numériques, en alternance, pour découvrir les bases du métier de l'IT.
+
+</div>
+[//]: # (@formatter:on)
+
+## Centres d'intérêt
+
+- :material-motorbike: Moto
+- :material-gamepad-variant: Jeux
+- :material-run: Sport, pour me lancer des défis

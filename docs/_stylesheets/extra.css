@@ -1,0 +1,21 @@
+.md-grid {
+    max-width: 80%;
+}
+
+@media screen and (max-width: 76.25em) {
+    .md-grid {
+        max-width: 100%;
+    }
+}
+
+.photo-profil {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Les barres de niveau gardent un fond lisible en mode sombre */
+[data-md-color-scheme="slate"] .progress {
+    background-color: #2e303e;
+}
