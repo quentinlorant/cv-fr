@@ -12,6 +12,7 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 [=75% "Cisco"]
 [=80% "Fortinet"]
 [=85% "Supervision système"]
+[=80% "Ubiquiti"]
 
 ## Sécurité
 
@@ -27,11 +28,17 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 [=95% "Windows Server"]
 [=90% "VMware"]
 [=90% "vCenter"]
-[=85% "Veeam Backup"]
 [=75% "Datacenter"]
 [=65% "Nutanix"]
 [=65% "Proxmox"]
 [=50% "Hyper-V"]
+[=80% "HPE SimpliVity"]
+
+## Sauvegarde & stockage
+
+[=95% "Veeam Backup & Replication"]
+[=80% "HPE StoreOnce"]
+[=75% "Synology"]
 
 ## Postes de travail virtuels (VDI)
 
