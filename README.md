@@ -15,8 +15,9 @@ automatiquement.
 
 ## Sommaire
 
+- [La démarche](#la-démarche)
 - [Fonctionnalités](#fonctionnalités)
-- [Technologies](#technologies)
+- [Comment le site est construit](#comment-le-site-est-construit)
 - [Structure du projet](#structure-du-projet)
 - [Lancer le site en local](#lancer-le-site-en-local)
 - [Modifier le contenu](#modifier-le-contenu)
@@ -26,6 +27,30 @@ automatiquement.
 - [Crédits](#crédits)
 
 ---
+
+## La démarche
+
+Ce CV prend la forme d'un **site web**, sur le modèle du [CV en ligne de Robin Lioret](https://robinlioret.github.io/cv-en/)
+([dépôt](https://github.com/robinlioret/cv-en)) : un site construit avec MkDocs et le thème Material,
+hébergé gratuitement sur GitHub Pages et versionné avec Git.
+
+**Ce qui est repris de ce modèle :**
+
+- le principe d'un CV en plusieurs pages plutôt qu'une seule feuille : un parcours détaillé, une page de
+  compétences avec des barres de niveau, une page de projets ;
+- la page d'accueil organisée en sections : profil avec photo, coordonnées, langues, domaines d'expertise
+  présentés en cartes avec un court texte, certifications avec badges, expériences, formation, centres d'intérêt ;
+- les outils : MkDocs, Material for MkDocs, GitHub Actions et GitHub Pages.
+
+**Ce qui a été adapté ou ajouté :**
+
+- un CV entièrement en français, avec mon propre contenu ;
+- une identité visuelle personnelle : vert sapin et sable doré, en-tête avec photo, frise chronologique des
+  expériences, mode sombre en dégradé de vert forêt, icône aux haches vikings ;
+- deux CV PDF d'une page, générés automatiquement à partir du contenu du site à chaque publication ;
+- une publication en deux temps (branche de travail puis fusion dans `main`), pour ne mettre en ligne que des
+  versions terminées ;
+- quelques surprises cachées dans le site.
 
 ## Fonctionnalités
 
@@ -37,15 +62,69 @@ automatiquement.
 - **Adapté à tous les écrans** : téléphone, ordinateur portable, grand écran.
 - **Publication automatique** sur GitHub Pages à chaque fusion dans `main`.
 
-## Technologies
+## Comment le site est construit
 
-| Outil | Rôle |
-|---|---|
-| [MkDocs](https://www.mkdocs.org/) | Génère le site à partir de fichiers Markdown |
-| [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) | Thème du site (mise en page, recherche, modes clair/sombre) |
-| [Playwright](https://playwright.dev/python/) + Chromium | Transforme les modèles HTML en PDF |
-| [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/) | Lit le contenu du site pour remplir les PDF |
-| GitHub Actions + GitHub Pages | Construit et publie le site automatiquement |
+### Le principe
+
+Le site n'est pas écrit en HTML à la main : le contenu est rédigé en **Markdown** (un format texte simple,
+`**gras**`, `## Titre`, `* liste`…) dans le dossier `docs/`, puis un **générateur de site statique** le
+transforme en pages web. Le résultat est un ensemble de fichiers HTML, CSS et JavaScript, sans base de données
+ni serveur applicatif : il suffit de les héberger.
+
+```mermaid
+flowchart LR
+    A["Pages Markdown<br/>docs/*.md"] --> B["MkDocs<br/>+ thème Material"]
+    C["mkdocs.yml<br/>configuration"] --> B
+    D["CSS / JavaScript<br/>personnalisés"] --> B
+    B --> E["Site HTML<br/>dossier site/"]
+    E --> F["generer.py<br/>+ Playwright"]
+    F --> G["CV en PDF"]
+    E --> H["GitHub Pages<br/>quentinlorant.github.io/cv-fr"]
+    G --> H
+```
+
+### Les outils
+
+| Outil | Ce que c'est | Son rôle dans ce projet |
+|---|---|---|
+| [MkDocs](https://www.mkdocs.org/) | Générateur de site statique écrit en Python, conçu à l'origine pour la documentation | Transforme les pages Markdown de `docs/` en site web, selon la configuration de `mkdocs.yml` |
+| [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) | Thème pour MkDocs | Fournit la mise en page : barre du haut, onglets, menu « Sur cette page », recherche, modes clair et sombre, cartes, icônes |
+| [PyMdown Extensions](https://facelessuser.github.io/pymdown-extensions/) | Extensions du langage Markdown, livrées avec Material | Ajoutent ce que le Markdown standard ne sait pas faire (voir le tableau ci-dessous) |
+| CSS et JavaScript personnalisés | `docs/_stylesheets/` et `docs/_javascripts/` | Identité visuelle (couleurs, en-tête, frise, badges, barres) et petits comportements (infobulles retirées, surprise cachée) |
+| [Playwright](https://playwright.dev/python/) + Chromium | Pilotage d'un navigateur par un programme | Ouvre les modèles de CV et les « imprime » en PDF |
+| [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/) | Bibliothèque Python qui lit le HTML | Récupère le contenu des pages du site pour remplir les PDF |
+| [Jinja](https://jinja.palletsprojects.com/) | Moteur de modèles (installé avec MkDocs) | Remplit les modèles HTML des PDF avec ce contenu |
+| [GitHub Actions](https://docs.github.com/actions) | Automatisation intégrée à GitHub | À chaque fusion dans `main` : construit le site, génère les PDF et publie le tout |
+| [GitHub Pages](https://pages.github.com/) | Hébergement gratuit de sites statiques par GitHub | Sert le site à l'adresse publique |
+
+### Les extensions Markdown utilisées
+
+Elles sont activées dans `mkdocs.yml`, rubrique `markdown_extensions` :
+
+| Extension | Ce qu'elle permet | Exemple d'utilisation ici |
+|---|---|---|
+| `attr_list` | Ajouter des classes ou attributs à un élément Markdown | `[Voir les projets](projets.md){ .md-button }` pour en faire un bouton |
+| `md_in_html` | Écrire du Markdown à l'intérieur de blocs HTML | L'en-tête, les cartes, la frise et les badges (`<div ... markdown>`) |
+| `pymdownx.progressbar` | Barres de progression | Les compétences : `[=80% "Fortinet"]` |
+| `pymdownx.emoji` | Icônes (Material Design, Font Awesome, Simple Icons) et emojis | `:material-shield-lock:`, `:simple-fortinet:`, `:flag_fr:` |
+| `pymdownx.blocks.admonition`, `details`, `tab` | Encadrés, blocs repliables, onglets | Disponibles pour la page Projets |
+| `pymdownx.superfences` | Blocs de code avancés | Disponible pour du code ou des schémas |
+| `toc` | Table des matières générée à partir des titres | Le menu « Sur cette page » à droite |
+| `footnotes`, `def_list`, `pymdownx.betterem`, `pymdownx.magiclink`, `pymdownx.smartsymbols` | Notes de bas de page, listes de définitions, typographie, liens automatiques | Confort d'écriture |
+
+### La publication automatique
+
+Le fichier `.github/workflows/deploy.yml` décrit ce que fait GitHub Actions à chaque mise à jour de `main` :
+
+1. récupérer le dépôt et installer Python ;
+2. installer MkDocs et Material (`requirements.txt`) ;
+3. construire le site avec `mkdocs build` (dossier `site/`) ;
+4. installer Playwright et Chromium (`requirements-pdf.txt`), puis générer les deux PDF dans `site/_assets/pdf/` ;
+5. envoyer le dossier `site/` à GitHub Pages, qui le met en ligne.
+
+> Le site de Robin Lioret, qui a servi de modèle, publie avec la commande `mkdocs gh-deploy`, qui pousse le site
+> construit sur une branche `gh-pages`. Ici, le site est envoyé directement à GitHub Pages par GitHub Actions
+> (`actions/deploy-pages`), la méthode recommandée aujourd'hui par GitHub : aucune branche supplémentaire à gérer.
 
 ## Structure du projet
 
@@ -235,7 +314,8 @@ Les couleurs des PDF sont dans `pdf/style.css`.
 
 ## Crédits
 
-- Structure inspirée du CV en ligne de [Robin Lioret](https://github.com/robinlioret/cv-en).
+- Structure inspirée du CV en ligne de [Robin Lioret](https://github.com/robinlioret/cv-en)
+  (voir [La démarche](#la-démarche)).
 - Thème [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), icônes Material Design et
   Simple Icons.
 
