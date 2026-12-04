@@ -225,6 +225,8 @@ body[data-md-color-scheme="slate"] {
 
 .md-typeset .cv-hero .md-button {
     margin: 0;
+    padding: 0.55em 1.3em;
+    font-size: 0.68rem;
     border-radius: 999px;
     border-color: var(--cv-gold);
     color: var(--cv-gold-light);

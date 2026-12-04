@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV – Quentin Lorant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cv">
+
+  <aside class="cote">
+    <img class="photo" src="../docs/_assets/images/profil.jpg" alt="Photo de Quentin Lorant">
+
+    <section>
+      <h2>Contact</h2>
+      <ul>
+        <li>{{ icone("map-marker") }} Chambéry, France</li>
+        <li>{{ icone("phone") }} +33 6 48 84 68 86</li>
+        <li>{{ icone("email") }} quentin.lorant.018@gmail.com</li>
+        <li>{{ icone("linkedin") }} in/quentin-lorant-b33975117</li>
+        <li>{{ icone("github") }} github.com/quentinlorant</li>
+        <li>{{ icone("motorbike") }} Permis moto et voiture</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Compétences</h2>
+      {% for nom, niveau in competences %}
+      <div class="barre">
+        <span>{{ nom }}</span>
+        <span class="rail"><span class="niveau{% if niveau >= 80 %} fort{% endif %}" style="width: {{ niveau }}%"></span></span>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Automatisation</h2>
+      <div class="etiquettes">
+        <span>n8n</span><span>IA</span><span>Linux</span><span>Docker</span><span>Obsidian</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Langues</h2>
+      <ul>
+        <li>{{ icone("translate") }} Français : langue maternelle</li>
+        <li>{{ icone("translate") }} Anglais : C1 (TOEIC 945)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul>
+        <li>{{ icone("certificate") }} AWS Certified Cloud Practitioner</li>
+        <li>{{ icone("certificate") }} Fortinet NSE 1</li>
+        <li>{{ icone("certificate") }} Fortinet NSE 2</li>
+        <li>{{ icone("certificate") }} Veeam Backup &amp; Replication</li>
+        <li>{{ icone("certificate") }} Veeam Data Platform (Veeam ONE)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Centres d'intérêt</h2>
+      <div class="etiquettes">
+        <span>Moto</span><span>Boxe</span><span>Jeux de société</span>
+      </div>
+    </section>
+  </aside>
+
+  <main class="principal">
+    <header class="entete">
+      <h1>Quentin Lorant</h1>
+      <div class="titre">Ingénieur système &amp; réseau</div>
+      <p>Je conçois, sécurise et fais évoluer les infrastructures informatiques des entreprises : <strong>audits de
+      sécurité</strong>, <strong>refontes complètes</strong> de réseaux et de systèmes d'information, <strong>mises en
+      production</strong>. Formé en alternance à la suite d'une reconversion, j'ai <strong>dix ans d'expérience</strong>,
+      de l'administration système et réseau aux infrastructures cloud et hybrides.</p>
+    </header>
+
+    <section>
+      <h2>Expérience professionnelle</h2>
+
+      <div class="poste actuel">
+        <div class="ligne"><h3>Wiismile <span>– Ingénieur système &amp; réseau</span></h3><span class="date">Mai 2026 – janv. 2027</span></div>
+        <ul>
+          <li>Audit de sécurité et remontée des points critiques</li>
+          <li>Refonte complète de la solution informatique et de sa sécurité</li>
+          <li>Choix du futur matériel : validation des devis et négociation avec les fournisseurs</li>
+        </ul>
+      </div>
+
+      <div class="poste">
+        <div class="ligne"><h3>Neoteem <span>– Ingénieur réseau</span></h3><span class="date">Sept. 2025 – févr. 2026</span></div>
+        <ul>
+          <li>Refonte du réseau informatique, de l'analyse de l'existant à la mise en production</li>
+          <li>Rédaction de la documentation technique et des comptes rendus</li>
+        </ul>
+      </div>
+
+      <div class="poste">
+        <div class="ligne"><h3>Capgemini <span>– Ingénieur réseau infrastructure</span></h3><span class="date">Mars 2023 – juin 2025</span></div>
+        <ul>
+          <li>Conception d'infrastructures cloud et hybrides pour plusieurs clients</li>
+          <li>Déploiements, gestion de crise, création de processus et formation des équipes</li>
+        </ul>
+      </div>
+
+      <div class="poste">
+        <div class="ligne"><h3>Mon-Infra <span>– Administrateur sécurité et réseau</span></h3><span class="date">2020 – 2022</span></div>
+        <ul>
+          <li>Maintien du réseau et de sa sécurité, gestion des projets de développement</li>
+          <li>Avant-vente et déploiements : Wi-Fi, datacenter, migrations, VoIP</li>
+        </ul>
+      </div>
+
+      <div class="poste">
+        <div class="ligne"><h3>Kalhyge <span>– Administrateur système &amp; réseau</span></h3><span class="date">2016 – 2020 · alternance</span></div>
+        <ul>
+          <li>Administration du réseau et des serveurs Windows (GPO, règles de sécurité)</li>
+          <li>Rédaction de procédures pour sécuriser les méthodes de travail</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projets</h2>
+      <ul class="liste-simple">
+        <li><span><strong>Veille de sécurité automatisée</strong> : alertes CERT-FR comparées à l'infrastructure (n8n, IA)</span></li>
+        <li><span><strong>Génération automatique de documentation</strong> pour fiabiliser et alléger les mises à jour</span></li>
+        <li><span><strong>Base de connaissances pilotée par IA</strong> : Obsidian sur serveur Linux et Docker</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Formation</h2>
+      <ul class="liste-simple">
+        <li><span><strong>Master 2</strong> Expert en ingénierie de la sécurité informatique – IPI, Groupe IGS</span><span class="date">2020 – 2021</span></li>
+        <li><span><strong>Master 1</strong> Administration système et réseau – IPI, Groupe IGS</span><span class="date">2018 – 2020</span></li>
+        <li><span><strong>BTS</strong> Technicien supérieur en technologies numériques – IPI, Groupe IGS</span><span class="date">2016 – 2018</span></li>
+      </ul>
+    </section>
+
+    <div class="site">
+      {{ icone("web") }} <span>Pour en savoir plus : <strong>{{ url }}</strong></span>
+    </div>
+  </main>
+
+</div>
+</body>
+</html>

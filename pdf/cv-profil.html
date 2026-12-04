@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Profil – Quentin Lorant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="profil">
+
+  <header class="bandeau">
+    <img class="photo" src="../docs/_assets/images/profil.jpg" alt="Photo de Quentin Lorant">
+    <div>
+      <h1>Quentin Lorant</h1>
+      <div class="titre">Ingénieur système &amp; réseau</div>
+      <div class="contacts">
+        <span>{{ icone("map-marker") }} Chambéry, France</span>
+        <span>{{ icone("phone") }} +33 6 48 84 68 86</span>
+        <span>{{ icone("email") }} quentin.lorant.018@gmail.com</span>
+        <span>{{ icone("linkedin") }} in/quentin-lorant-b33975117</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="corps">
+    <section>
+      <h2>Profil</h2>
+      <p><strong>Ingénieur système &amp; réseau</strong>, je conçois, sécurise et fais évoluer les infrastructures
+      informatiques des entreprises : <strong>audits de sécurité</strong>, <strong>refontes complètes</strong> de réseaux
+      et de systèmes d'information, <strong>mises en production</strong>.</p>
+      <p>Formé en alternance à la suite d'une reconversion, j'ai <strong>dix ans d'expérience</strong>, de
+      l'administration système et réseau aux infrastructures <strong>cloud et hybrides</strong>. Aujourd'hui basé à
+      Chambéry, j'<strong>automatise</strong> aussi tout ce qui peut l'être, de la veille de sécurité à la
+      documentation.</p>
+      <p>Au contact direct des clients, j'aime formaliser des processus et transmettre ce que je sais à mon équipe.</p>
+    </section>
+
+    <section>
+      <h2>Domaines d'expertise</h2>
+      <div class="domaines">
+        <div class="domaine"><strong>{{ icone("lan") }} Réseau</strong>Cisco, Fortinet, supervision, Wi-Fi et équipements réseau.</div>
+        <div class="domaine"><strong>{{ icone("shield-lock") }} Sécurité</strong>Audits, Microsoft 365, Intune, Global Secure Access, FortiGuard, CERT-FR.</div>
+        <div class="domaine"><strong>{{ icone("server") }} Systèmes</strong>Windows Server, VMware, vCenter, Veeam, datacenters.</div>
+        <div class="domaine"><strong>{{ icone("cloud") }} Cloud</strong>Infrastructures cloud et hybrides : AWS et cloud privé.</div>
+        <div class="domaine"><strong>{{ icone("phone-voip") }} Collaboration</strong>Office 365, téléphonie 3CX et déploiements VoIP.</div>
+        <div class="domaine"><strong>{{ icone("robot") }} Automatisation &amp; IA</strong>n8n, génération de documentation, Linux et Docker.</div>
+      </div>
+    </section>
+
+    <div class="deux-colonnes">
+      <section>
+        <h2>Certifications</h2>
+        <ul class="puces">
+          <li>{{ icone("certificate") }} AWS Certified Cloud Practitioner</li>
+          <li>{{ icone("certificate") }} Fortinet NSE 1</li>
+          <li>{{ icone("certificate") }} Fortinet NSE 2</li>
+          <li>{{ icone("certificate") }} Veeam Backup &amp; Replication : Configure, Manage, and Recover</li>
+          <li>{{ icone("certificate") }} Veeam Data Platform : Monitor, Manage, Analyze (Veeam ONE)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Langues &amp; permis</h2>
+        <ul class="puces">
+          <li>{{ icone("translate") }} Français : langue maternelle</li>
+          <li>{{ icone("translate") }} Anglais : C1 (TOEIC 945)</li>
+          <li>{{ icone("motorbike") }} Permis moto et voiture</li>
+        </ul>
+
+        <h2 style="margin-top: 6mm">Centres d'intérêt</h2>
+        <ul class="puces">
+          <li>{{ icone("motorbike") }} Moto</li>
+          <li>{{ icone("book-open-variant") }} Jeux de société</li>
+          <li>{{ icone("boxing-glove") }} Boxe, pour me lancer des défis</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="site">
+      {{ icone("web") }} <span>Parcours complet, projets et compétences détaillées : <strong>{{ url }}</strong></span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
