@@ -60,38 +60,44 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
     ---
 
-    Cisco, Fortinet, Ubiquiti, supervision, déploiements Wi-Fi et équipements réseau.
+    Conception et évolution de réseaux d'entreprise : déploiements Wi-Fi, équipements Cisco, Fortinet et Ubiquiti,
+    supervision. Refonte complète d'un réseau menée de bout en bout, de l'analyse de l'existant à la mise en production.
 
 - :material-shield-lock:{ .lg .middle } __Sécurité__
 
     ---
 
-    Audits de sécurité, sécurité Microsoft 365, Intune, Global Secure Access (GSA), FortiGuard, veille CERT-FR.
+    Une priorité dans chaque intervention : audits de sécurité, remontée des points critiques et axes d'amélioration,
+    avec Microsoft 365, Intune, Global Secure Access, FortiGuard et une veille CERT-FR automatisée.
 
 - :material-server:{ .lg .middle } __Systèmes & virtualisation__
 
     ---
 
-    Windows Server, VMware, vCenter, Nutanix, Proxmox, Hyper-V, HPE SimpliVity, datacenters, sauvegarde et stockage
-    (Veeam, HPE StoreOnce, Synology), postes de travail virtuels (Omnissa Horizon, Citrix, Kasm).
+    Administration et évolution des serveurs et des plateformes de virtualisation : Windows Server, VMware, Nutanix,
+    Proxmox, HPE SimpliVity. Continuité assurée par des sauvegardes fiables (Veeam, HPE StoreOnce, Synology) et
+    déploiement de postes de travail virtuels (Omnissa Horizon, Citrix, Kasm).
 
 - :material-cloud:{ .lg .middle } __Cloud__
 
     ---
 
-    Infrastructures cloud et hybrides : AWS, Microsoft Azure, Google Cloud et cloud privé.
+    Conception d'infrastructures cloud et hybrides pour plusieurs clients, sur AWS, Microsoft Azure, Google Cloud et
+    cloud privé, avec une architecture adaptée aux besoins de chacun.
 
 - :material-phone-voip:{ .lg .middle } __Collaboration & téléphonie__
 
     ---
 
-    Office 365, téléphonie 3CX et Ringover, déploiements VoIP.
+    Mise en place des outils qui font travailler les équipes ensemble : Office 365, téléphonie 3CX et Ringover,
+    déploiements VoIP, avec un accompagnement des utilisateurs au quotidien.
 
 - :material-robot:{ .lg .middle } __Automatisation & IA__
 
     ---
 
-    Workflows n8n, veille de sécurité automatisée, génération de documentation, IA sur base de connaissances, Linux et Docker.
+    Automatiser ce qui peut l'être pour fiabiliser le travail et faire gagner du temps aux équipes : veille de sécurité
+    avec n8n et l'IA, génération automatique de documentation, base de connaissances Obsidian sur Linux et Docker.
 
 </div>
 [//]: # (@formatter:on)
