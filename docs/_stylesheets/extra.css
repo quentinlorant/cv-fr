@@ -16,7 +16,23 @@
     --md-primary-fg-color--dark: #0a1a2b;
     --md-accent-fg-color: var(--cv-gold);
     --md-typeset-a-color: #1d5b94;
-    --md-default-bg-color: #f6f7f9;
+    --md-default-bg-color: #f8f2e6;
+    --md-default-fg-color: rgba(16, 38, 61, 0.92);
+    --md-default-fg-color--light: rgba(16, 38, 61, 0.6);
+    --cv-card-bg: #fffbf3;
+}
+
+/* Fond crème en dégradé (mode clair) */
+[data-md-color-scheme="default"] body {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(212, 167, 44, 0.10), transparent 40%),
+        linear-gradient(180deg, #fbf7ef 0%, #f3eadb 100%);
+    background-attachment: fixed;
+}
+
+[data-md-color-scheme="default"] .md-main,
+[data-md-color-scheme="default"] .md-container {
+    background: transparent;
 }
 
 [data-md-color-scheme="slate"] {
@@ -126,6 +142,10 @@
     line-height: 1.1;
 }
 
+.md-typeset .cv-hero .headerlink {
+    display: none;
+}
+
 .md-typeset .cv-hero__title {
     margin: 0.4rem 0 1.2rem;
     font-size: 0.85rem;
@@ -224,7 +244,13 @@
 }
 
 [data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li {
-    background: #fff;
+    background: var(--cv-card-bg);
+    border-color: rgba(16, 38, 61, 0.10);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
 }
 
 .md-typeset .grid.cards > ul > li:hover {
@@ -332,11 +358,99 @@
     border-radius: 999px;
 }
 
+[data-md-color-scheme="slate"] .md-typeset .md-button {
+    color: var(--cv-gold-light);
+    border-color: var(--cv-gold);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button:hover {
+    background: var(--cv-gold);
+    border-color: var(--cv-gold);
+    color: var(--cv-navy);
+}
+
+/* ---------- Badges de certification ---------- */
+
+.md-typeset .cv-badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.md-typeset .cv-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.8rem;
+    padding: 1.2rem 0.8rem;
+    text-align: center;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    border-radius: 12px;
+    border: 1px solid rgba(16, 38, 61, 0.10);
+    background: var(--cv-card-bg, var(--md-default-bg-color));
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    break-inside: avoid;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cv-badge {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.md-typeset .cv-badge:hover {
+    transform: translateY(-3px);
+    border-color: var(--cv-gold);
+    box-shadow: 0 8px 20px rgba(16, 38, 61, 0.12);
+}
+
+.md-typeset .cv-badge p {
+    margin: 0;
+    display: contents;
+}
+
+.md-typeset .cv-badge img,
+.md-typeset .cv-badge__logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.md-typeset .cv-badge__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cv-navy), var(--cv-navy-light));
+    border: 3px solid var(--cv-gold);
+}
+
+.md-typeset .cv-badge__logo .twemoji,
+.md-typeset .cv-badge__logo .twemoji svg {
+    width: 70px;
+    height: 70px;
+    max-height: none;
+    fill: #fff;
+}
+
 /* ---------- Version imprimée / PDF ---------- */
 
 @media print {
     :root, [data-md-color-scheme] {
         --md-default-bg-color: #fff;
+        --cv-card-bg: #fff;
+    }
+    body {
+        background: #fff !important;
+    }
+    .md-typeset .cv-badges {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    .md-typeset .cv-badge img,
+    .md-typeset .cv-badge__logo {
+        width: 80px;
+        height: 80px;
     }
     .md-header, .md-tabs, .md-sidebar, .md-footer, .md-top,
     .no-print, .headerlink {

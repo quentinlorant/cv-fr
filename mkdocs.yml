@@ -88,6 +88,6 @@ watch:
   - includes
 
 nav:
-  - CV: index.md
+  - Parcours: index.md
   - Compétences: competences.md
   - Projets: projets.md
