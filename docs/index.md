@@ -21,7 +21,7 @@ production**.
 
 Formé en alternance à la suite d'une reconversion, j'ai **dix ans d'expérience**, de l'administration système et
 réseau aux infrastructures **cloud et hybrides**. Aujourd'hui basé à Chambéry, j'**automatise** aussi tout ce qui
-peut l'être, de la veille de sécurité à la documentation, avec **n8n** et l'**IA**.
+peut l'être, de la veille de sécurité à la documentation.
 
 Au contact direct des clients, j'aime formaliser des processus et transmettre ce que je sais à mon équipe.
 
@@ -139,7 +139,8 @@ Au quotidien :
 
 ### Neoteem – Ingénieur réseau
 
-_Éditeur de logiciels pour les professionnels de l'immobilier, basé à Meylan (Isère)._
+_Éditeur français basé à Meylan (Isère), qui développe Lojii : un ERP pour les professionnels de l'immobilier,
+notamment les syndics de copropriété, intégré nativement à Google Workspace._
 
 [//]: # (@formatter:off)
 /// admonition | De septembre 2025 à février 2026
@@ -173,6 +174,8 @@ assurant le maintien du réseau et sa **sécurité**.
 * Propositions d'amélioration, aussi bien sur les systèmes que sur nos modes de fonctionnement
 
 ### Mon-Infra – Administrateur sécurité et réseau
+
+_Société de conseil et de services informatiques pour les TPE, PME et entreprises de taille moyenne, en Île-de-France._
 
 [//]: # (@formatter:off)
 /// admonition | De 2020 à 2022 (alternance la première année)
