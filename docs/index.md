@@ -1,7 +1,6 @@
 ---
 hide:
   - navigation
-  - toc
 ---
 
 <div class="cv-hero" markdown>
@@ -16,7 +15,8 @@ hide:
 <span markdown>:material-map-marker: Chambéry, France</span>
 <span markdown>:material-phone: +33 6 48 84 68 86</span>
 <span markdown>:material-email: [quentin.lorant.018@gmail.com](mailto:quentin.lorant.018@gmail.com)</span>
-<span markdown>:material-github: [quentinlorant](https://github.com/quentinlorant)</span>
+<span markdown>:material-linkedin: [LinkedIn](https://www.linkedin.com/in/quentin-lorant-b33975117/)</span>
+<span markdown>:material-github: [GitHub](https://github.com/quentinlorant)</span>
 </div>
 
 <div class="cv-hero__actions no-print" markdown>
@@ -55,11 +55,17 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 [//]: # (@formatter:off)
 <div class="grid cards" markdown>
 
-- :material-lan:{ .lg .middle } __Réseau & sécurité__
+- :material-lan:{ .lg .middle } __Réseau__
 
     ---
 
     Cisco, Fortinet, supervision, déploiements Wi-Fi et équipements réseau.
+
+- :material-shield-lock:{ .lg .middle } __Sécurité__
+
+    ---
+
+    Audits de sécurité, sécurité Microsoft 365, Intune, Global Secure Access (GSA), FortiGuard, veille CERT-FR.
 
 - :material-server:{ .lg .middle } __Systèmes & virtualisation__
 
@@ -93,19 +99,28 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
 ## Certifications
 
-[//]: # (@formatter:off)
-<div class="grid cards" markdown>
-
-- :fontawesome-brands-aws:{ .lg .middle } &nbsp; __AWS Certified Cloud Practitioner__
-
-- :simple-fortinet:{ .lg .middle } &nbsp; __Fortinet NSE 1 & NSE 2__
-
-- :simple-veeam:{ .lg .middle } &nbsp; __Veeam Backup & Replication__ : Configure, Manage, and Recover
-
-- :simple-veeam:{ .lg .middle } &nbsp; __Veeam Data Platform__ : Monitor, Manage, Analyze (Veeam ONE)
-
+<div class="cv-badges" markdown>
+<div class="cv-badge" markdown>
+![Badge AWS Certified Cloud Practitioner](https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/images/certification-badges/clf-badge-resized.af6428258905cc1838aa186fb6c543c3a026694c.png)
+<span>**AWS Certified Cloud Practitioner**</span>
 </div>
-[//]: # (@formatter:on)
+<div class="cv-badge" markdown>
+![Badge Fortinet NSE 1](https://www.fortinet.com/content/dam/fortinet/images/training/nse-1-cybersecurity.svg)
+<span>**Fortinet NSE 1**</span>
+</div>
+<div class="cv-badge" markdown>
+![Badge Fortinet NSE 2](https://www.fortinet.com/content/dam/fortinet/images/training/nse-2-cybersecurity.svg)
+<span>**Fortinet NSE 2**</span>
+</div>
+<div class="cv-badge" markdown>
+<span class="cv-badge__logo" markdown>:simple-veeam:</span>
+<span>**Veeam Backup & Replication**<br>Configure, Manage, and Recover</span>
+</div>
+<div class="cv-badge" markdown>
+<span class="cv-badge__logo" markdown>:simple-veeam:</span>
+<span>**Veeam Data Platform**<br>Monitor, Manage, Analyze (Veeam ONE)</span>
+</div>
+</div>
 
 ## Expérience professionnelle
 
@@ -233,5 +248,5 @@ l'infrastructure** et à la **gestion des tickets**.
 ## Centres d'intérêt
 
 - :material-motorbike: Moto
-- :material-gamepad-variant: Jeux
-- :material-run: Sport, pour me lancer des défis
+- :material-book-open-variant: Jeux de société
+- :material-boxing-glove: Boxe, pour me lancer des défis

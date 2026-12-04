@@ -7,11 +7,20 @@ hide:
 
 Voici les technologies et solutions avec lesquelles je travaille, regroupées par domaine.
 
-## Réseau & sécurité
+## Réseau
 
 [=70% "Cisco"]
 [=80% "Fortinet"]
 [=80% "Supervision système"]
+
+## Sécurité
+
+- Audits de sécurité et plans de remédiation
+- Sécurité Microsoft 365
+- Microsoft Intune
+- Global Secure Access (GSA)
+- :simple-fortinet: FortiGuard
+- Veille de sécurité (CERT-FR)
 
 ## Systèmes & virtualisation
 
