@@ -31,6 +31,15 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 [=85% "Office 365"]
 [=80% "Téléphonie 3CX"]
 
+## Automatisation & IA
+
+- :simple-n8n: n8n : workflows d'automatisation
+- Analyse de données par IA
+- :simple-obsidian: Obsidian : base de connaissances locale
+- Génération automatique de documentation
+
+[Voir les projets](projets.md){ .md-button }
+
 ## Méthodes
 
 - Gestion de projet

@@ -44,7 +44,7 @@ aussi formaliser des processus et transmettre ce que je sais à mon équipe.
 <div class="grid cards" markdown>
 
 - :flag_fr:{ .lg .middle } &nbsp; Français : langue maternelle
-- :flag_gb:{ .lg .middle } &nbsp; Anglais : niveau à préciser
+- :flag_gb:{ .lg .middle } &nbsp; Anglais : C1 (TOEIC 945)
 
 </div>
 [//]: # (@formatter:on)
@@ -78,10 +78,33 @@ aussi formaliser des processus et transmettre ce que je sais à mon équipe.
 
     Office 365, téléphonie 3CX et déploiements VoIP.
 
+- :material-robot:{ .lg .middle } __Automatisation & IA__
+
+    ---
+
+    Workflows n8n, veille de sécurité automatisée, génération de documentation, IA sur base de connaissances.
+
 </div>
 [//]: # (@formatter:on)
 
 [Voir le détail des compétences](competences.md){ .md-button }
+[Voir les projets](projets.md){ .md-button }
+
+## Certifications
+
+[//]: # (@formatter:off)
+<div class="grid cards" markdown>
+
+- :fontawesome-brands-aws:{ .lg .middle } &nbsp; __AWS Certified Cloud Practitioner__
+
+- :simple-fortinet:{ .lg .middle } &nbsp; __Fortinet NSE 1 & NSE 2__
+
+- :simple-veeam:{ .lg .middle } &nbsp; __Veeam Backup & Replication__ : Configure, Manage, and Recover
+
+- :simple-veeam:{ .lg .middle } &nbsp; __Veeam Data Platform__ : Monitor, Manage, Analyze (Veeam ONE)
+
+</div>
+[//]: # (@formatter:on)
 
 ## Expérience professionnelle
 
