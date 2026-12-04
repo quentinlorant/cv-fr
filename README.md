@@ -15,6 +15,7 @@ automatiquement.
 
 ## Sommaire
 
+- [La démarche](#la-démarche)
 - [Fonctionnalités](#fonctionnalités)
 - [Technologies](#technologies)
 - [Structure du projet](#structure-du-projet)
@@ -26,6 +27,30 @@ automatiquement.
 - [Crédits](#crédits)
 
 ---
+
+## La démarche
+
+Ce CV prend la forme d'un **site web**, sur le modèle du [CV en ligne de Robin Lioret](https://robinlioret.github.io/cv-en/)
+([dépôt](https://github.com/robinlioret/cv-en)) : un site construit avec MkDocs et le thème Material,
+hébergé gratuitement sur GitHub Pages et versionné avec Git.
+
+**Ce qui est repris de ce modèle :**
+
+- le principe d'un CV en plusieurs pages plutôt qu'une seule feuille : un parcours détaillé, une page de
+  compétences avec des barres de niveau, une page de projets ;
+- la page d'accueil organisée en sections : profil avec photo, coordonnées, langues, domaines d'expertise
+  présentés en cartes avec un court texte, certifications avec badges, expériences, formation, centres d'intérêt ;
+- les outils : MkDocs, Material for MkDocs, GitHub Actions et GitHub Pages.
+
+**Ce qui a été adapté ou ajouté :**
+
+- un CV entièrement en français, avec mon propre contenu ;
+- une identité visuelle personnelle : vert sapin et sable doré, en-tête avec photo, frise chronologique des
+  expériences, mode sombre en dégradé de vert forêt, icône aux haches vikings ;
+- deux CV PDF d'une page, générés automatiquement à partir du contenu du site à chaque publication ;
+- une publication en deux temps (branche de travail puis fusion dans `main`), pour ne mettre en ligne que des
+  versions terminées ;
+- quelques surprises cachées dans le site.
 
 ## Fonctionnalités
 
@@ -235,7 +260,8 @@ Les couleurs des PDF sont dans `pdf/style.css`.
 
 ## Crédits
 
-- Structure inspirée du CV en ligne de [Robin Lioret](https://github.com/robinlioret/cv-en).
+- Structure inspirée du CV en ligne de [Robin Lioret](https://github.com/robinlioret/cv-en)
+  (voir [La démarche](#la-démarche)).
 - Thème [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/), icônes Material Design et
   Simple Icons.
 
