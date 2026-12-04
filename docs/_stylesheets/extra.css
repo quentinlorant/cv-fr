@@ -718,3 +718,20 @@ body[data-md-color-scheme="slate"] {
     background: var(--cv-gold);
     color: #0e2119;
 }
+
+/* Barres de compétences en mode sombre : rail creusé, barres plus lumineuses */
+[data-md-color-scheme="slate"] .md-typeset .progress {
+    background-color: rgba(0, 0, 0, 0.45);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-bar {
+    background: linear-gradient(90deg, #56615c, #7b8882) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-80plus .progress-bar,
+[data-md-color-scheme="slate"] .md-typeset .progress-100plus .progress-bar {
+    background: linear-gradient(90deg, #3f8763, #7cc79c) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 12px rgba(111, 181, 140, 0.25);
+}
