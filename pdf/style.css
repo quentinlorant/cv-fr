@@ -344,7 +344,8 @@ h2 {
     font-size: 8.4pt;
 }
 
-.contacts span {
+.contacts span,
+.contacts a {
     display: flex;
     gap: 2mm;
     align-items: center;

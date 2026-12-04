@@ -101,7 +101,7 @@ def contact(span) -> dict:
     if lien and lien.get("href", "").startswith("http"):
         url = re.sub(r"^https?://(www\.)?", "", lien["href"]).rstrip("/")
         affichage = url.replace("linkedin.com/", "")
-    return {"icone": icone(span), "texte": affichage}
+    return {"icone": icone(span), "texte": affichage, "lien": lien.get("href", "") if lien else ""}
 
 
 def extraire(site: Path) -> dict:
@@ -110,10 +110,12 @@ def extraire(site: Path) -> dict:
     hero = article.select_one(".cv-hero")
 
     canonique = accueil.find("link", rel="canonical")
-    url = re.sub(r"^https?://", "", canonique["href"]).rstrip("/") if canonique else ""
+    url_complete = canonique["href"] if canonique else ""
+    url = re.sub(r"^https?://", "", url_complete).rstrip("/")
 
     donnees = {
         "url": url,
+        "url_complete": url_complete,
         "photo": (site / hero.select_one(".cv-hero__photo img")["src"]).resolve().as_uri(),
         "nom": texte(hero.find("h1")),
         "titre": texte(hero.select_one(".cv-hero__title")),

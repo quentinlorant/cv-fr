@@ -40,12 +40,13 @@ theme:
     - navigation.indexes
     - navigation.top
     - toc.follow
-    - content.footnote.tooltips
-    - content.tooltips
 
 extra_css:
   - _stylesheets/progress-bar.css
   - _stylesheets/extra.css
+
+extra_javascript:
+  - _javascripts/sans-infobulles.js
 
 extra:
   generator: false
@@ -62,7 +63,6 @@ plugins:
       lang: fr
 
 markdown_extensions:
-  - abbr
   - attr_list
   - md_in_html
   - footnotes
@@ -75,18 +75,14 @@ markdown_extensions:
   - pymdownx.smartsymbols
   - toc:
       title: Sur cette page
-  - pymdownx.snippets:
-      auto_append:
-        - includes/abreviations.md
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      title: none
   - pymdownx.superfences
   - pymdownx.blocks.tab:
       alternate_style: true
 
-watch:
-  - includes
 
 nav:
   - Parcours: index.md
