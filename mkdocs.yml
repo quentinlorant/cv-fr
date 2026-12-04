@@ -16,6 +16,7 @@ theme:
   language: fr
   icon:
     logo: material/server-network
+  favicon: _assets/images/favicon.svg
   font:
     text: Inter
     code: JetBrains Mono
@@ -48,6 +49,14 @@ theme:
     - navigation.indexes
     - navigation.top
     - toc.follow
+
+# --- Styles et scripts personnalisés -------------------------------------------
+extra_css:
+  - _stylesheets/progress-bar.css
+  - _stylesheets/extra.css
+
+extra_javascript:
+  - _javascripts/sans-infobulles.js
 
 # --- Pied de page ---------------------------------------------------------------
 extra:

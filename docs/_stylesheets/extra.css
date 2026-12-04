@@ -1,0 +1,758 @@
+/* =========================================================
+   Identité : vert sapin, sable doré, touches de vert
+   =========================================================
+
+   Sommaire
+   1. Variables de couleur (modes clair et sombre) et fonds
+   2. Barre du haut, onglets, pied de page
+   3. Titres
+   4. En-tête du CV (photo, nom, coordonnées, boutons)
+   5. Cartes (langues, domaines, formation)
+   6. Frise des expériences
+   7. Barres de compétences
+   8. Boutons
+   9. Badges de certification
+   10. Version imprimée
+   11. Ajustements spécifiques au mode sombre
+   12. Ajustements spécifiques au mode clair
+   ========================================================= */
+
+:root {
+    --cv-navy: #0f1c16;
+    --cv-navy-light: #1a2e24;
+    --cv-gold: #b8975a;
+    --cv-gold-light: #dcc497;
+    --cv-muted: #5f6d66;
+    --cv-accent-rgb: 184, 151, 90;
+    --cv-green: #3f8a62;
+    --cv-green-rgb: 63, 138, 98;
+}
+
+/* Mode clair */
+[data-md-color-scheme="default"] {
+    --md-primary-fg-color: #0e2119;
+    --md-primary-fg-color--light: var(--cv-navy-light);
+    --md-primary-fg-color--dark: #08150f;
+    --md-accent-fg-color: var(--cv-gold);
+    --md-typeset-a-color: #2d6a4a;
+    --md-default-bg-color: #ffffff;
+    --md-default-fg-color: rgba(18, 32, 26, 0.92);
+    --md-default-fg-color--light: rgba(18, 32, 26, 0.60);
+    --cv-card-bg: #ffffff;
+}
+
+/* Fond blanc avec une touche de vert sur la gauche */
+body[data-md-color-scheme="default"] {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(63, 138, 98, 0.10), transparent 40%),
+        linear-gradient(115deg, #eaf1ec 0%, #f6f9f7 25%, #ffffff 55%);
+    background-attachment: fixed;
+}
+
+[data-md-color-scheme="default"] .md-main,
+[data-md-color-scheme="default"] .md-container {
+    background: transparent;
+}
+
+/* Mode sombre : fond vert forêt très sombre, accents sable, touches de vert */
+[data-md-color-scheme="slate"] {
+    --cv-navy: #0f1814;
+    --cv-navy-light: #16231d;
+    --cv-gold: #cdb88a;
+    --cv-gold-light: #e3d4b0;
+    --cv-accent-rgb: 205, 184, 138;
+    --cv-green: #6fb58c;
+    --cv-green-rgb: 111, 181, 140;
+    --cv-muted: #9aa59f;
+
+    --md-hue: 150;
+    --md-default-bg-color: #07130e;
+    --md-default-fg-color: rgba(232, 234, 231, 0.92);
+    --md-default-fg-color--light: rgba(232, 234, 231, 0.60);
+    --md-default-fg-color--lighter: rgba(232, 234, 231, 0.30);
+    --md-primary-fg-color: #050e0a;
+    --md-primary-fg-color--light: var(--cv-navy-light);
+    --md-primary-fg-color--dark: #030906;
+    --md-accent-fg-color: var(--cv-gold-light);
+    --md-typeset-a-color: var(--cv-gold-light);
+}
+
+body[data-md-color-scheme="slate"] {
+    background:
+        radial-gradient(circle at 8% 0%, rgba(40, 110, 75, 0.22), transparent 45%),
+        linear-gradient(160deg, #0b2218 0%, #06130d 45%, #030a07 100%);
+    background-attachment: fixed;
+}
+
+[data-md-color-scheme="slate"] .md-main,
+[data-md-color-scheme="slate"] .md-container {
+    background: transparent;
+}
+
+.md-grid {
+    max-width: 72rem;
+}
+
+/* ---------- Barre du haut, onglets, pied de page ---------- */
+
+.md-header, .md-tabs {
+    background-color: var(--md-primary-fg-color);
+}
+
+.md-tabs__link--active, .md-tabs__item--active .md-tabs__link {
+    color: var(--cv-gold-light);
+}
+
+.md-footer, .md-footer-meta {
+    background-color: var(--md-primary-fg-color--dark);
+}
+
+/* ---------- Titres ---------- */
+
+.md-typeset h1 {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.md-typeset h2 {
+    font-weight: 700;
+    color: var(--md-primary-fg-color);
+    margin-top: 2.4em;
+    padding-bottom: 0.3em;
+    position: relative;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h2 {
+    color: var(--md-default-fg-color);
+}
+
+.md-typeset h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--cv-gold);
+}
+
+.md-typeset h3 {
+    font-weight: 600;
+}
+
+.md-typeset strong {
+    font-weight: 600;
+}
+
+/* ---------- En-tête du CV (hero) ---------- */
+
+.md-typeset .cv-hero {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2.5rem;
+    margin: 0 0 1rem;
+    border-radius: 16px;
+    color: #fff;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(var(--cv-accent-rgb), 0.18), transparent 45%),
+        linear-gradient(135deg, var(--cv-navy) 0%, var(--cv-navy-light) 100%);
+    box-shadow: 0 12px 30px rgba(16, 38, 61, 0.25);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.md-typeset .cv-hero__photo {
+    flex-shrink: 0;
+}
+
+.md-typeset .cv-hero__photo img {
+    display: block;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--cv-gold);
+    box-shadow: 0 0 0 6px rgba(var(--cv-accent-rgb), 0.2);
+}
+
+.md-typeset .cv-hero h1 {
+    color: #fff;
+    margin: 0;
+    font-size: 2.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+}
+
+.md-typeset .cv-hero .headerlink {
+    display: none;
+}
+
+.md-typeset .cv-hero__title {
+    margin: 0.4rem 0 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--cv-gold-light);
+}
+
+.md-typeset .cv-hero__contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.md-typeset .cv-hero__contacts p,
+.md-typeset .cv-hero__actions p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    margin: 0;
+}
+
+.md-typeset .cv-hero__actions p {
+    gap: 0.8rem;
+}
+
+.md-typeset .cv-hero__contacts a {
+    color: #fff;
+}
+
+.md-typeset .cv-hero__contacts a:hover {
+    color: var(--cv-gold-light);
+}
+
+.md-typeset .cv-hero__contacts .twemoji {
+    color: var(--cv-gold-light);
+}
+
+.md-typeset .cv-hero__actions {
+    margin-top: 1.4rem;
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.md-typeset .cv-hero .md-button {
+    margin: 0;
+    padding: 0.55em 1.3em;
+    font-size: 0.68rem;
+    border-radius: 999px;
+    border-color: var(--cv-gold);
+    color: var(--cv-gold-light);
+    cursor: pointer;
+}
+
+.md-typeset .cv-hero .md-button--primary {
+    background: var(--cv-gold);
+    color: var(--cv-navy);
+}
+
+.md-typeset .cv-hero .md-button:hover {
+    background: var(--cv-gold-light);
+    border-color: var(--cv-gold-light);
+    color: var(--cv-navy);
+}
+
+@media screen and (max-width: 44.9375em) {
+    .md-typeset .cv-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.8rem 1.2rem;
+    }
+    .md-typeset .cv-hero__contacts p,
+    .md-typeset .cv-hero__actions p {
+        flex-direction: column;
+        align-items: center;
+    }
+    .md-typeset .cv-hero h1 {
+        font-size: 1.8rem;
+        letter-spacing: 0.04em;
+    }
+    .md-typeset .cv-hero__title {
+        letter-spacing: 0.15em;
+    }
+}
+
+/* ---------- Cartes ---------- */
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+    border-radius: 12px;
+    border: 1px solid rgba(16, 38, 61, 0.08);
+    background: var(--md-default-bg-color);
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li {
+    background: var(--cv-card-bg);
+    border-color: rgba(16, 38, 61, 0.10);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+    transform: translateY(-2px);
+    border-color: var(--cv-gold);
+    box-shadow: 0 8px 20px rgba(16, 38, 61, 0.12);
+}
+
+.md-typeset .grid.cards .twemoji:not(.twemoji img) svg {
+    fill: var(--cv-gold);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+    border-color: rgba(var(--cv-accent-rgb), 0.35);
+}
+
+/* ---------- Frise des expériences ---------- */
+
+.md-typeset .cv-timeline {
+    position: relative;
+    margin-left: 0.6rem;
+    padding-left: 2rem;
+    border-left: 2px solid rgba(var(--cv-accent-rgb), 0.45);
+}
+
+.md-typeset .cv-timeline h3 {
+    position: relative;
+    margin-top: 2rem;
+}
+
+.md-typeset .cv-timeline h3:first-child {
+    margin-top: 0.5rem;
+}
+
+.md-typeset .cv-timeline h3::before {
+    content: "";
+    position: absolute;
+    left: calc(-2rem - 8px);
+    top: 0.35em;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--md-default-bg-color);
+    border: 3px solid var(--cv-gold);
+}
+
+.md-typeset .cv-timeline h3:first-child::before {
+    background: var(--cv-gold);
+    box-shadow: 0 0 0 5px rgba(var(--cv-accent-rgb), 0.25);
+}
+
+.md-typeset .cv-date {
+    display: inline-block;
+    padding: 0.15rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    background: var(--cv-navy);
+    color: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.md-typeset .cv-date--current {
+    background: var(--cv-gold);
+    color: var(--cv-navy);
+}
+
+.md-typeset .cv-timeline em {
+    color: var(--cv-muted);
+}
+
+/* ---------- Barres de compétences ---------- */
+
+.md-typeset .progress {
+    height: 1.4rem;
+    border-radius: 999px;
+}
+
+.md-typeset .progress-bar {
+    height: 1.4rem;
+    border-radius: 999px;
+}
+
+.md-typeset .progress-label {
+    line-height: 1.4rem;
+    font-weight: 600;
+    font-size: 0.7rem;
+}
+
+/* Mode clair : gris neutre, vert pour les points forts */
+[data-md-color-scheme="default"] .md-typeset .progress {
+    background-color: #edf0ee;
+    box-shadow: inset 0 1px 2px rgba(18, 32, 26, 0.08);
+}
+
+[data-md-color-scheme="default"] .md-typeset .progress-bar {
+    background: linear-gradient(90deg, #c9d0cc, #aeb8b2) !important;
+}
+
+[data-md-color-scheme="default"] .md-typeset .progress-80plus .progress-bar,
+[data-md-color-scheme="default"] .md-typeset .progress-100plus .progress-bar {
+    background: linear-gradient(90deg, #5fa57f, var(--cv-green)) !important;
+}
+
+[data-md-color-scheme="default"] .md-typeset .progress-label {
+    color: #12201a;
+}
+
+[data-md-color-scheme="default"] .md-typeset .progress-80plus .progress-label,
+[data-md-color-scheme="default"] .md-typeset .progress-100plus .progress-label {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Mode sombre : contraste plus marqué */
+[data-md-color-scheme="slate"] .md-typeset .progress {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-bar {
+    background: linear-gradient(90deg, #39423e, #4b5651) !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-80plus .progress-bar,
+[data-md-color-scheme="slate"] .md-typeset .progress-100plus .progress-bar {
+    background: linear-gradient(90deg, #3f8763, var(--cv-green)) !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-label {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Boutons hors en-tête ---------- */
+
+.md-typeset .md-button {
+    border-radius: 999px;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button {
+    color: var(--cv-gold-light);
+    border-color: var(--cv-gold);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button:hover {
+    background: var(--cv-gold);
+    border-color: var(--cv-gold);
+    color: var(--cv-navy);
+}
+
+/* ---------- Badges de certification ---------- */
+
+.md-typeset .cv-badges {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.2rem;
+}
+
+.md-typeset .cv-badges > .cv-badge {
+    grid-column: span 2;
+}
+
+.md-typeset .cv-badges > .cv-badge:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.md-typeset .cv-badges > .cv-badge:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+@media screen and (max-width: 44.9375em) {
+    .md-typeset .cv-badges {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .md-typeset .cv-badges > .cv-badge,
+    .md-typeset .cv-badges > .cv-badge:nth-child(4),
+    .md-typeset .cv-badges > .cv-badge:nth-child(5) {
+        grid-column: auto;
+    }
+}
+
+.md-typeset .cv-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 1.6rem 1rem;
+    text-align: center;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    border-radius: 12px;
+    border: 1px solid rgba(16, 38, 61, 0.10);
+    background: var(--cv-card-bg, var(--md-default-bg-color));
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    break-inside: avoid;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cv-badge {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+.md-typeset .cv-badge:hover {
+    transform: translateY(-3px);
+    border-color: var(--cv-gold);
+    box-shadow: 0 8px 20px rgba(16, 38, 61, 0.12);
+}
+
+.md-typeset .cv-badge p {
+    margin: 0;
+    display: contents;
+}
+
+.md-typeset .cv-badge img,
+.md-typeset .cv-badge__logo {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+}
+
+.md-typeset .cv-badge--grand img {
+    width: 170px;
+    height: 170px;
+    margin: -15px 0;
+}
+
+.md-typeset .cv-badge__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cv-navy), var(--cv-navy-light));
+    border: 3px solid var(--cv-gold);
+}
+
+.md-typeset .cv-badge__logo .twemoji,
+.md-typeset .cv-badge__logo .twemoji svg {
+    width: 90px;
+    height: 90px;
+    max-height: none;
+    fill: #fff;
+}
+
+/* ---------- Version imprimée / PDF ---------- */
+
+@media print {
+    :root, [data-md-color-scheme] {
+        --md-default-bg-color: #fff;
+        --cv-card-bg: #fff;
+    }
+    body {
+        background: #fff !important;
+    }
+    .md-typeset .cv-badges {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    .md-typeset .cv-badges > .cv-badge,
+    .md-typeset .cv-badges > .cv-badge:nth-child(4),
+    .md-typeset .cv-badges > .cv-badge:nth-child(5) {
+        grid-column: auto;
+    }
+    .md-typeset .cv-badge img,
+    .md-typeset .cv-badge__logo {
+        width: 80px;
+        height: 80px;
+    }
+    .md-header, .md-tabs, .md-sidebar, .md-footer, .md-top,
+    .no-print, .headerlink {
+        display: none !important;
+    }
+    .md-content > .md-content__inner > .md-button,
+    .md-typeset p > .md-button {
+        display: none !important;
+    }
+    .md-grid, .md-main__inner, .md-content__inner {
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+    .md-typeset .cv-hero {
+        box-shadow: none;
+        padding: 1.6rem;
+    }
+    .md-typeset .cv-hero__photo img {
+        width: 130px;
+        height: 130px;
+    }
+    .md-typeset .grid.cards > ul > li,
+    .md-typeset h3, .md-typeset .cv-hero {
+        break-inside: avoid;
+    }
+    .md-typeset h2, .md-typeset h3 {
+        break-after: avoid;
+    }
+    .md-typeset .grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .md-typeset .grid.cards > ul {
+        display: contents;
+    }
+}
+
+/* ---------- Ajustements mode sombre ---------- */
+
+[data-md-color-scheme="slate"] .md-typeset .cv-hero {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(var(--cv-green-rgb), 0.10), transparent 50%),
+        linear-gradient(135deg, #0e1713 0%, #121e19 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cv-hero .md-button--primary {
+    background: var(--cv-gold);
+    border-color: var(--cv-gold);
+    color: #0d1411;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cv-hero .md-button--primary:hover {
+    background: var(--cv-gold-light);
+    border-color: var(--cv-gold-light);
+}
+
+/* Cartes et badges : neutres */
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li,
+[data-md-color-scheme="slate"] .md-typeset .cv-badge {
+    background: rgba(255, 255, 255, 0.025);
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li > hr {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cv-badge__logo {
+    background: linear-gradient(135deg, #15211c, #1d2c25);
+}
+
+/* Frise : ligne neutre, poste actuel en vert */
+[data-md-color-scheme="slate"] .md-typeset .cv-timeline {
+    border-left-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cv-timeline h3::before {
+    background: #07130e;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cv-timeline h3:first-child::before {
+    background: var(--cv-green);
+    border-color: var(--cv-green);
+    box-shadow: 0 0 0 5px rgba(var(--cv-green-rgb), 0.22);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cv-date {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: rgba(232, 234, 231, 0.85);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .cv-date--current {
+    background: rgba(var(--cv-green-rgb), 0.18);
+    border-color: rgba(var(--cv-green-rgb), 0.55);
+    color: #9fd6b5;
+}
+
+[data-md-color-scheme="slate"] .md-tabs__link--active,
+[data-md-color-scheme="slate"] .md-tabs__item--active .md-tabs__link {
+    color: var(--cv-gold-light);
+}
+
+[data-md-color-scheme="slate"] .md-nav__title {
+    background: transparent;
+    box-shadow: none;
+}
+
+/* ---------- Ajustements mode clair ---------- */
+
+[data-md-color-scheme="default"] .md-typeset .cv-hero {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(var(--cv-green-rgb), 0.18), transparent 50%),
+        linear-gradient(135deg, #0f1c16 0%, #1a2e24 100%);
+    box-shadow: 0 14px 34px rgba(15, 28, 22, 0.25);
+}
+
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li,
+[data-md-color-scheme="default"] .md-typeset .cv-badge {
+    border-color: rgba(18, 32, 26, 0.09);
+}
+
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li > hr {
+    border-color: rgba(18, 32, 26, 0.08);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-timeline {
+    border-left-color: rgba(18, 32, 26, 0.14);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-timeline h3::before {
+    background: #fff;
+    border-color: var(--cv-gold);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-timeline h3:first-child::before {
+    background: var(--cv-green);
+    border-color: var(--cv-green);
+    box-shadow: 0 0 0 5px rgba(var(--cv-green-rgb), 0.18);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-date {
+    background: #f0f2f1;
+    border: 1px solid rgba(18, 32, 26, 0.10);
+    color: #2b3a33;
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-date--current {
+    background: rgba(var(--cv-green-rgb), 0.12);
+    border-color: rgba(var(--cv-green-rgb), 0.45);
+    color: #2a6b49;
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button {
+    color: #0e2119;
+    border-color: rgba(18, 32, 26, 0.35);
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button:hover {
+    background: var(--cv-gold);
+    border-color: var(--cv-gold);
+    color: #0e2119;
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-hero .md-button {
+    color: var(--cv-gold-light);
+    border-color: var(--cv-gold);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-hero .md-button--primary {
+    background: var(--cv-gold);
+    color: #0e2119;
+}
+
+/* Barres de compétences en mode sombre : rail creusé, barres plus lumineuses */
+[data-md-color-scheme="slate"] .md-typeset .progress {
+    background-color: rgba(0, 0, 0, 0.45);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-bar {
+    background: linear-gradient(90deg, #56615c, #7b8882) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .progress-80plus .progress-bar,
+[data-md-color-scheme="slate"] .md-typeset .progress-100plus .progress-bar {
+    background: linear-gradient(90deg, #3f8763, #7cc79c) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 12px rgba(111, 181, 140, 0.25);
+}
