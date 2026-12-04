@@ -1,31 +1,36 @@
 /* =========================================================
-   Identité : bleu nuit & or
+   Identité : vert sapin, sable doré, touches de vert
    ========================================================= */
 
 :root {
-    --cv-navy: #10263d;
-    --cv-navy-light: #1c3a5a;
-    --cv-gold: #d4a72c;
-    --cv-gold-light: #f0cf6e;
-    --cv-muted: #5b6b7c;
-    --cv-accent-rgb: 212, 167, 44;
+    --cv-navy: #0f1c16;
+    --cv-navy-light: #1a2e24;
+    --cv-gold: #b8975a;
+    --cv-gold-light: #dcc497;
+    --cv-muted: #5f6d66;
+    --cv-accent-rgb: 184, 151, 90;
+    --cv-green: #3f8a62;
+    --cv-green-rgb: 63, 138, 98;
 }
 
+/* Mode clair */
 [data-md-color-scheme="default"] {
-    --md-primary-fg-color: var(--cv-navy);
+    --md-primary-fg-color: #0e2119;
     --md-primary-fg-color--light: var(--cv-navy-light);
-    --md-primary-fg-color--dark: #0a1a2b;
+    --md-primary-fg-color--dark: #08150f;
     --md-accent-fg-color: var(--cv-gold);
-    --md-typeset-a-color: #1d5b94;
+    --md-typeset-a-color: #2d6a4a;
     --md-default-bg-color: #ffffff;
-    --md-default-fg-color: rgba(16, 38, 61, 0.92);
-    --md-default-fg-color--light: rgba(16, 38, 61, 0.6);
+    --md-default-fg-color: rgba(18, 32, 26, 0.92);
+    --md-default-fg-color--light: rgba(18, 32, 26, 0.60);
     --cv-card-bg: #ffffff;
 }
 
-/* Fond crème en dégradé (mode clair) */
+/* Fond blanc avec une touche de vert sur la gauche */
 body[data-md-color-scheme="default"] {
-    background: linear-gradient(115deg, #f3e8d2 0%, #f9f4ea 25%, #ffffff 55%);
+    background:
+        radial-gradient(circle at 0% 0%, rgba(63, 138, 98, 0.10), transparent 40%),
+        linear-gradient(115deg, #eaf1ec 0%, #f6f9f7 25%, #ffffff 55%);
     background-attachment: fixed;
 }
 
@@ -366,23 +371,29 @@ body[data-md-color-scheme="slate"] {
     font-size: 0.7rem;
 }
 
-/* Mode clair : tons doux sur fond crème */
+/* Mode clair : gris neutre, vert pour les points forts */
 [data-md-color-scheme="default"] .md-typeset .progress {
-    background-color: #eeeae1;
-    box-shadow: inset 0 1px 2px rgba(16, 38, 61, 0.08);
+    background-color: #edf0ee;
+    box-shadow: inset 0 1px 2px rgba(18, 32, 26, 0.08);
 }
 
 [data-md-color-scheme="default"] .md-typeset .progress-bar {
-    background: linear-gradient(90deg, #a9bdd2, #7f9dbd) !important;
+    background: linear-gradient(90deg, #c9d0cc, #aeb8b2) !important;
 }
 
 [data-md-color-scheme="default"] .md-typeset .progress-80plus .progress-bar,
 [data-md-color-scheme="default"] .md-typeset .progress-100plus .progress-bar {
-    background: linear-gradient(90deg, #f1d98c, #e2bb4f) !important;
+    background: linear-gradient(90deg, #5fa57f, var(--cv-green)) !important;
 }
 
 [data-md-color-scheme="default"] .md-typeset .progress-label {
-    color: var(--cv-navy);
+    color: #12201a;
+}
+
+[data-md-color-scheme="default"] .md-typeset .progress-80plus .progress-label,
+[data-md-color-scheme="default"] .md-typeset .progress-100plus .progress-label {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 /* Mode sombre : contraste plus marqué */
@@ -638,4 +649,70 @@ body[data-md-color-scheme="slate"] {
 [data-md-color-scheme="slate"] .md-nav__title {
     background: transparent;
     box-shadow: none;
+}
+
+/* ---------- Ajustements mode clair ---------- */
+
+[data-md-color-scheme="default"] .md-typeset .cv-hero {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(var(--cv-green-rgb), 0.18), transparent 50%),
+        linear-gradient(135deg, #0f1c16 0%, #1a2e24 100%);
+    box-shadow: 0 14px 34px rgba(15, 28, 22, 0.25);
+}
+
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li,
+[data-md-color-scheme="default"] .md-typeset .cv-badge {
+    border-color: rgba(18, 32, 26, 0.09);
+}
+
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li > hr {
+    border-color: rgba(18, 32, 26, 0.08);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-timeline {
+    border-left-color: rgba(18, 32, 26, 0.14);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-timeline h3::before {
+    background: #fff;
+    border-color: var(--cv-gold);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-timeline h3:first-child::before {
+    background: var(--cv-green);
+    border-color: var(--cv-green);
+    box-shadow: 0 0 0 5px rgba(var(--cv-green-rgb), 0.18);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-date {
+    background: #f0f2f1;
+    border: 1px solid rgba(18, 32, 26, 0.10);
+    color: #2b3a33;
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-date--current {
+    background: rgba(var(--cv-green-rgb), 0.12);
+    border-color: rgba(var(--cv-green-rgb), 0.45);
+    color: #2a6b49;
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button {
+    color: #0e2119;
+    border-color: rgba(18, 32, 26, 0.35);
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button:hover {
+    background: var(--cv-gold);
+    border-color: var(--cv-gold);
+    color: #0e2119;
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-hero .md-button {
+    color: var(--cv-gold-light);
+    border-color: var(--cv-gold);
+}
+
+[data-md-color-scheme="default"] .md-typeset .cv-hero .md-button--primary {
+    background: var(--cv-gold);
+    color: #0e2119;
 }
