@@ -15,6 +15,7 @@
    10. Version imprimée
    11. Ajustements spécifiques au mode sombre
    12. Ajustements spécifiques au mode clair
+   13. Interrupteur clair / sombre
    ========================================================= */
 
 :root {
@@ -755,4 +756,208 @@ body[data-md-color-scheme="slate"] {
 [data-md-color-scheme="slate"] .md-typeset .progress-100plus .progress-bar {
     background: linear-gradient(90deg, #3f8763, #7cc79c) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 12px rgba(111, 181, 140, 0.25);
+}
+
+/* =========================================================
+   13. Interrupteur clair / sombre (voir _javascripts/interrupteur-theme.js)
+   ========================================================= */
+
+/* On masque le bouton d'origine du thème, l'interrupteur le remplace */
+form[data-md-component="palette"] > label {
+    display: none !important;
+}
+
+form[data-md-component="palette"] {
+    display: flex;
+    align-items: center;
+}
+
+.cv-interrupteur {
+    position: relative;
+    width: 3.3rem;
+    height: 1.65rem;
+    margin: 0 0.5rem;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(220, 196, 151, 0.8);
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+    background: transparent;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25);
+    transition: border-color 0.6s ease;
+}
+
+[data-md-color-scheme="slate"] .cv-interrupteur {
+    border-color: rgba(var(--cv-accent-rgb), 0.45);
+}
+
+/* Deux ciels superposés qui se fondent l'un dans l'autre */
+.cv-interrupteur__fond {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.6s ease;
+}
+
+.cv-interrupteur__fond--jour {
+    /* Ciel de jour aux couleurs du site : sable doré qui s'éclaircit vers l'horizon */
+    background: linear-gradient(180deg, #c9a866 0%, #e7d3a4 55%, #f6ecd5 100%);
+}
+
+.cv-interrupteur__fond--nuit {
+    background: linear-gradient(180deg, #06110c 0%, #12271d 100%);
+    opacity: 0;
+}
+
+[data-md-color-scheme="slate"] .cv-interrupteur__fond--jour {
+    opacity: 0;
+}
+
+[data-md-color-scheme="slate"] .cv-interrupteur__fond--nuit {
+    opacity: 1;
+}
+
+.cv-interrupteur:focus-visible {
+    outline: 2px solid var(--cv-gold-light);
+    outline-offset: 2px;
+}
+
+.cv-interrupteur__ciel {
+    position: absolute;
+    inset: 0;
+}
+
+/* Étoiles (nuit) */
+.cv-etoile {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s ease 0.15s, transform 0.5s ease 0.1s;
+    animation: cv-scintille 2.2s ease-in-out infinite;
+}
+
+.cv-etoile--petite {
+    width: 2px;
+    height: 2px;
+}
+
+[data-md-color-scheme="slate"] .cv-etoile {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes cv-scintille {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(0.4); }
+}
+
+/* Nuages (jour) */
+.cv-nuage {
+    position: absolute;
+    width: 14px;
+    height: 6px;
+    border-radius: 6px;
+    background: #fffaf0;
+    opacity: 0.95;
+    box-shadow: 0 1px 2px rgba(120, 90, 30, 0.25);
+    transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.cv-nuage::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fffaf0;
+}
+
+.cv-nuage--petit {
+    transform: scale(0.7);
+}
+
+[data-md-color-scheme="slate"] .cv-nuage {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+/* Bille */
+.cv-interrupteur__bille {
+    position: absolute;
+    top: 50%;
+    left: 0.15rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-top: -0.65rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff1c4, #d9a23a);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35), 0 0 10px rgba(217, 162, 58, 0.65);
+    transition: transform 0.6s cubic-bezier(.6, -0.15, .3, 1.3), background 0.6s ease, box-shadow 0.6s ease;
+}
+
+[data-md-color-scheme="slate"] .cv-interrupteur__bille {
+    transform: translateX(1.65rem);
+    background: radial-gradient(circle at 35% 35%, #f6f3e8, #cfcab8);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5), 0 0 10px rgba(230, 225, 205, 0.45);
+}
+
+.cv-interrupteur__icone {
+    position: absolute;
+    inset: 0.2rem;
+    display: flex;
+    transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.cv-interrupteur__icone svg {
+    width: 100%;
+    height: 100%;
+}
+
+.cv-interrupteur__icone--soleil svg {
+    fill: #6b4710;
+}
+
+.cv-interrupteur__icone--lune svg {
+    fill: #2b3a33;
+}
+
+.cv-interrupteur__icone--lune {
+    opacity: 0;
+    transform: rotate(-90deg);
+}
+
+[data-md-color-scheme="slate"] .cv-interrupteur__icone--soleil {
+    opacity: 0;
+    transform: rotate(90deg);
+}
+
+[data-md-color-scheme="slate"] .cv-interrupteur__icone--lune {
+    opacity: 1;
+    transform: none;
+}
+
+/* Material coupe toutes les animations pendant le changement de thème :
+   on les rétablit pour l'interrupteur, pour que la bille glisse et que le décor se fonde */
+body[data-md-color-switching] .cv-interrupteur,
+body[data-md-color-switching] .cv-interrupteur *,
+body[data-md-color-switching] .cv-interrupteur *::before {
+    transition-duration: 0.6s !important;
+}
+
+body[data-md-color-switching] .cv-interrupteur .cv-interrupteur__bille {
+    transition-duration: 0.6s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-interrupteur *, .cv-interrupteur {
+        transition: none !important;
+        animation: none !important;
+    }
 }

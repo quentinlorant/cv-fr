@@ -57,6 +57,7 @@ extra_css:
 
 extra_javascript:
   - _javascripts/sans-infobulles.js
+  - _javascripts/interrupteur-theme.js     # Interrupteur clair / sombre
   - _javascripts/swarm-rebuild.js         # Easter egg : code Konami
 
 # --- Pied de page ---------------------------------------------------------------
