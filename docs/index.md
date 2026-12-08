@@ -69,7 +69,8 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
     ---
 
     Une priorité dans chaque intervention : audits de sécurité, remontée des points critiques et axes d'amélioration,
-    avec Microsoft 365, Intune, Global Secure Access, FortiGuard et une veille CERT-FR automatisée. Objectif : réduire
+    avec Microsoft 365, Intune, Global Secure Access, Zscaler, FortiGuard et une veille CERT-FR automatisée. Objectif :
+    réduire
     les risques sans freiner le travail des équipes.
 
 - :material-server:{ .lg .middle } __Systèmes & virtualisation__
@@ -173,6 +174,7 @@ Recruté pour **refondre le réseau informatique** de l'entreprise, j'ai mené l
 * Conception et déploiement d'une **nouvelle solution**
 * **Mise en production** réalisée avant la fin de ma mission
 * Rédaction de la **documentation technique** et des **comptes rendus**
+* Configuration de **Zscaler** : Internet Access (ZIA), Private Access (ZPA) et Client Connector sur les postes
 * Administration de serveurs **Linux** (Ubuntu, Debian)
 
 ### Capgemini – Ingénieur réseau infrastructure

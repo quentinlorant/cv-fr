@@ -20,6 +20,7 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 [=70% "Sécurité Microsoft 365"]
 [=60% "Microsoft Intune"]
 [=75% "Global Secure Access (GSA)"]
+[=60% "Zscaler (ZIA, ZPA)"]
 [=90% "FortiGuard"]
 [=75% "Veille de sécurité (CERT-FR)"]
 
