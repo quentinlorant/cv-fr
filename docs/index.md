@@ -77,7 +77,7 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
     ---
 
     Des fondations solides pour l'activité : administration et évolution des serveurs et des plateformes de
-    virtualisation (Windows Server, VMware, Nutanix, Proxmox, HPE SimpliVity). Continuité assurée par des sauvegardes
+    virtualisation (Windows Server, Linux, VMware, Nutanix, Proxmox, HPE SimpliVity). Continuité assurée par des sauvegardes
     fiables (Veeam, HPE StoreOnce, Synology) et postes de travail virtuels accessibles partout (Omnissa Horizon, Citrix,
     Kasm).
 
@@ -155,7 +155,7 @@ jusqu'au choix du futur matériel.
 
 Au quotidien :
 
-* Administration et supervision du réseau et des systèmes (switchs, pare-feu, Wi-Fi, serveurs)
+* Administration et supervision du réseau et des systèmes (switchs, pare-feu, Wi-Fi, serveurs Windows et Linux)
 * Gestion des incidents et des demandes
 * Rédaction de la documentation technique
 
@@ -173,6 +173,7 @@ Recruté pour **refondre le réseau informatique** de l'entreprise, j'ai mené l
 * Conception et déploiement d'une **nouvelle solution**
 * **Mise en production** réalisée avant la fin de ma mission
 * Rédaction de la **documentation technique** et des **comptes rendus**
+* Administration de serveurs **Linux** (Ubuntu, Debian)
 
 ### Capgemini – Ingénieur réseau infrastructure
 

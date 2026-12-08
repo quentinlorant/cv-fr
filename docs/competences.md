@@ -26,6 +26,7 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 ## Systèmes & virtualisation
 
 [=95% "Windows Server"]
+[=75% "Linux (Ubuntu, Debian, Arch)"]
 [=90% "VMware"]
 [=90% "vCenter"]
 [=75% "Datacenter"]
@@ -64,7 +65,7 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 [=75% "n8n"]
 [=90% "Analyse de données par IA"]
 [=85% "Obsidian"]
-[=75% "Linux et Docker"]
+[=75% "Docker"]
 [=90% "Génération automatique de documentation"]
 
 [Voir les projets](projets.md){ .md-button }
