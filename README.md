@@ -230,7 +230,7 @@ Dans `docs/competences.md`, une ligne par compétence, avec un niveau de 0 à 10
 ```
 
 Les barres à 80 % et plus sont mises en avant (vertes). Le CV complet en PDF reprend automatiquement les
-12 compétences les plus élevées.
+20 compétences les plus élevées.
 
 ### Ajouter une certification
 

@@ -25,7 +25,7 @@ from playwright.sync_api import sync_playwright
 DOSSIER = Path(__file__).resolve().parent
 
 # Réglages de mise en page
-NB_COMPETENCES = 12            # barres affichées dans le CV complet
+NB_COMPETENCES = 20            # barres affichées dans le CV complet
 ZOOM_MINI = 0.8                 # on ne réduit jamais le texte en dessous de 80 %
 PUCES_PAR_POSTE = [3, 2, 1]     # on réduit si ça ne tient pas sur une page
 
