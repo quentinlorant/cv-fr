@@ -16,10 +16,10 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 
 ## Sécurité
 
-[=70% "Audits de sécurité et plans de remédiation"]
+[=80% "Audits de sécurité et plans de remédiation"]
 [=70% "Sécurité Microsoft 365"]
 [=60% "Microsoft Intune"]
-[=75% "Global Secure Access (GSA)"]
+[=80% "Global Secure Access (GSA)"]
 [=60% "Zscaler (ZIA, ZPA)"]
 [=90% "FortiGuard"]
 [=75% "Veille de sécurité (CERT-FR)"]
@@ -44,20 +44,21 @@ Voici les technologies et solutions avec lesquelles je travaille, regroupées pa
 
 ## Postes de travail virtuels (VDI)
 
-[=75% "Omnissa Horizon"]
+[=85% "Omnissa Horizon"]
 [=75% "Citrix Virtual Apps and Desktops"]
 [=75% "Kasm Workspaces"]
 
 ## Cloud
 
 [=75% "Cloud privé"]
-[=70% "AWS"]
+[=80% "AWS"]
 [=75% "Microsoft Azure"]
 [=50% "Google Cloud"]
 
 ## Collaboration & téléphonie
 
 [=80% "Office 365"]
+[=80% "Nextcloud"]
 [=75% "Téléphonie 3CX"]
 [=75% "Téléphonie Ringover"]
 

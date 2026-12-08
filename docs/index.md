@@ -93,8 +93,8 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
 
     ---
 
-    Mise en place des outils qui font travailler les équipes ensemble : Office 365, téléphonie 3CX et Ringover,
-    déploiements VoIP, avec un accompagnement des utilisateurs au quotidien.
+    Mise en place des outils qui font travailler les équipes ensemble : Office 365, Nextcloud, téléphonie 3CX et
+    Ringover, déploiements VoIP, avec un accompagnement des utilisateurs au quotidien.
 
 - :material-robot:{ .lg .middle } __Automatisation & IA__
 
