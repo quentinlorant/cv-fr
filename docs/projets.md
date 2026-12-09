@@ -5,6 +5,13 @@ hide:
 
 # Projets
 
+<div class="cv-chantier">
+  <div class="cv-chantier__icone">⚒</div>
+  <div class="cv-chantier__titre">Section en construction</div>
+  <div class="cv-chantier__rail" style="--avancement: 60%"><span></span></div>
+  <div class="cv-chantier__texte">3 projets en cours de rédaction, d'autres sont en cours de réalisation.</div>
+</div>
+
 Quelques projets que j'ai menés pour automatiser et fiabiliser le travail des équipes.
 
 ## Veille de sécurité automatisée
