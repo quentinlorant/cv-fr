@@ -16,6 +16,7 @@
    11. Ajustements spécifiques au mode sombre
    12. Ajustements spécifiques au mode clair
    13. Interrupteur clair / sombre
+   14. Carte « Section en construction » (page Projets)
    ========================================================= */
 
 :root {
@@ -960,4 +961,73 @@ body[data-md-color-switching] .cv-interrupteur .cv-interrupteur__bille {
         transition: none !important;
         animation: none !important;
     }
+}
+
+
+/* =========================================================
+   14. Carte « Section en construction » (page Projets)
+   ========================================================= */
+
+.cv-chantier {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: .2rem 1rem;
+    margin: 1.2rem 0;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(var(--cv-accent-rgb), .35);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(var(--cv-accent-rgb), .10), rgba(var(--cv-green-rgb), .08));
+    font-size: .78rem;
+}
+
+/* Pastille dorée avec l'icône */
+.cv-chantier__icone {
+    grid-row: span 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--cv-gold);
+    color: #0e2119;
+    font-size: 1.2rem;
+}
+
+.cv-chantier__titre {
+    color: var(--md-default-fg-color);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.cv-chantier__texte {
+    color: var(--md-default-fg-color--light);
+}
+
+/* Barre de progression à rayures qui défilent */
+.cv-chantier__rail {
+    height: 8px;
+    margin: .35rem 0;
+    overflow: hidden;
+    border-radius: 99px;
+    background: rgba(127, 127, 127, .18);
+}
+
+.cv-chantier__rail span {
+    display: block;
+    width: var(--avancement, 60%);
+    height: 100%;
+    border-radius: 99px;
+    background: repeating-linear-gradient(-45deg, #5fa57f 0 8px, #3f8a62 8px 16px);
+    background-size: 22px 22px;
+    animation: cv-chantier-rayures 1s linear infinite;
+}
+
+@keyframes cv-chantier-rayures {
+    to { background-position: 22px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv-chantier__rail span { animation: none; }
 }

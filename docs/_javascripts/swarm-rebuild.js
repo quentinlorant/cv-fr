@@ -85,7 +85,7 @@
 
   const SELECTEUR = [
     ".md-header", ".md-tabs",
-    ".cv-hero", "article > h1", "article > h2", "article > p", "article > ul > li",
+    ".cv-hero", "article > h1", ".cv-chantier", "article > h2", "article > p", "article > ul > li",
     ".grid.cards > ul > li", ".cv-badge", ".cv-timeline > *", ".progress",
     ".md-sidebar--secondary .md-nav__title",
     ".md-sidebar--secondary .md-nav--secondary > .md-nav__list > .md-nav__item",
