@@ -32,19 +32,18 @@ Automatisation de la **génération de la documentation** technique, pour gagner
 Les collaborateurs n'ont plus à se soucier de la mise à jour d'un volume important de documents : elle se fait
 automatiquement.
 
-## Base de connaissances pilotée par IA
+## Second cerveau : base de connaissances alimentée par IA
 
-Sur un **serveur Linux** personnel, j'héberge mes outils dans des **conteneurs Docker**, dont **:simple-obsidian:
-Obsidian**, un logiciel de prise de notes qui relie les informations entre elles sous forme de réseau.
+Une base de connaissances technique personnelle sous **:simple-obsidian: Obsidian** : des notes courtes, reliées entre
+elles, qui gardent les configurations, les choix techniques et les pièges rencontrés.
 
-Chaque information que je transmets à l'IA (Claude) devient automatiquement une note complète :
+* L'**IA (Claude)** propose un plan, je le valide, puis elle rédige et relie les notes
+* Un **script Python** contrôle les en-têtes, les liens et les secrets oubliés
+* Les notes sont **synchronisées** avec mon serveur Linux et affichées sous forme de **graphe 3D**
 
-* un **titre** logique et un **descriptif**
-* des **tags** cohérents
-* les **liens** vers les notes existantes, créés automatiquement
+**L'intérêt :** l'IA lit d'abord les résumés et les liens, puis ouvre seulement les notes utiles. Sur une même question
+de dépannage, elle est passée de **10 notes ouvertes à 3**.
 
-**L'intérêt :** au lieu de relire de longs historiques de conversation, ce qui consomme beaucoup de tokens, l'IA
-cherche directement dans la base Obsidian. Le **coût en ressources baisse**, et je garde une trace fiable des actions
-réalisées.
+**Technologies :** Obsidian, IA (Claude), :simple-python: Python, Syncthing, :simple-github: GitHub Actions
 
-**Technologies :** :simple-linux: Linux, :simple-docker: Docker, Obsidian, IA (Claude)
+[Voir la méthode sur GitHub](https://github.com/quentinlorant/second-cerveau){ .md-button }

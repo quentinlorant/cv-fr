@@ -101,7 +101,7 @@ Au contact direct des clients, j'aime formaliser des processus et transmettre ce
     ---
 
     Moins de tâches répétitives, plus de temps pour l'essentiel : veille de sécurité avec n8n et l'IA, génération
-    automatique de documentation, base de connaissances Obsidian sur Linux et Docker. Des outils qui fiabilisent le
+    automatique de documentation, base de connaissances Obsidian alimentée avec une IA. Des outils qui fiabilisent le
     travail au quotidien.
 
 </div>
