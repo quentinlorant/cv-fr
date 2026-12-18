@@ -16,13 +16,21 @@ Quelques projets que j'ai menés pour automatiser et fiabiliser le travail des �
 
 ## Veille de sécurité automatisée
 
-Mise en place d'une **veille de sécurité automatisée** qui collecte les alertes publiées par le **CERT-FR** et
-**IT-Connect**, puis les compare à l'**état de l'infrastructure interne** et à son niveau de mise à jour.
+Un journal de veille publié chaque matin sur mon serveur Linux : **:simple-n8n: n8n** collecte les articles
+d'**IT-Connect**, et une **IA locale (Ollama)** les résume, les classe et les note selon leur impact sur mon
+**environnement de référence**.
 
-L'objectif : repérer rapidement les vulnérabilités qui concernent réellement l'entreprise, sans devoir tout lire à la
-main.
+* Chaque jour ouvré, les articles sont **collectés**, **dédoublonnés** et **débarrassés des publicités**
+* L'IA rédige un **résumé**, choisit une **catégorie** et note l'**intérêt** de 1 à 5 : le score fait remonter les
+  **failles critiques** en tête du journal
+* Le samedi, une **synthèse de la semaine** ; à midi, une seule **notification** sur le téléphone
 
-**Technologies :** :simple-n8n: n8n, analyse par IA
+**L'intérêt :** repérer rapidement les vulnérabilités qui me concernent réellement, sans devoir tout lire à la main.
+Les workflows ne contiennent aucun secret : ils sont versionnés et publiés sur GitHub.
+
+**Technologies :** :simple-n8n: n8n, :simple-ollama: Ollama, :simple-podman: Podman, :simple-ansible: Ansible, ntfy
+
+[Voir les workflows sur GitHub](https://github.com/quentinlorant/n8n-workflow){ .md-button }
 
 ## Génération automatique de documentation
 
